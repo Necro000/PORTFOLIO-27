@@ -1,51 +1,105 @@
 # Sohit Kumar — 2027 Flagship Portfolio (`PORTFOLIO-27`)
 
-A fast, editorial, full-stack & agentic AI engineering portfolio built with **Next.js App Router**, **TypeScript**, **Tailwind CSS v4**, and **Motion**.
+A modern, high-craft engineering portfolio showcasing full-stack web platforms and agentic AI systems. Built with **Next.js App Router**, **React 19**, **TypeScript**, **Tailwind CSS v4**, and **Motion**.
 
-> Legacy portfolio (`Necro000/Portfolio`) remains completely untouched. This folder is pushed to the new `PORTFOLIO-27` GitHub repo.
+---
 
-## Features
+## Design Direction & Dual Themes
 
-- **Dark & Light Architectural Themes** with native View Transitions API smooth cross-fade and FOUC prevention.
-- **Bento Hero Stage** with live availability badge, verified engineering metrics, portrait photo, resume download, and 1-click email copy.
-- **Filterable Flagship Projects** (`All`, `Full-Stack`, `AI & Security`, `Web`, `Automation`) with **System Architecture Modals** (node-flow diagrams, verified metrics, and lazy-loaded showcase video for SS Building Services Luton Ltd).
-- **Compact "More Shipped Projects" Strip** linking 4 additional live apps.
-- **`⌘K` / `Ctrl+K` Command Palette & Recruiter AI Assistant** with keyboard navigation and grounded Q&A (optional Groq LLM endpoint via `GROQ_API_KEY`, automatic offline fallback included).
-- **Live GitHub Pulse (`Necro000`)** cached server-side (`revalidate: 3600`) with a verified snapshot fallback.
-- **SEO & Social Sharing**: dynamic `opengraph-image.tsx`, `sitemap.ts`, `robots.ts`, and `Person` JSON-LD schema.
+- **Ivory Editorial Serif × Warm Neo-Brutalist (Light Default):** Warm archival ivory (`#F6F2E9`), deep espresso ink (`#141210`), `Instrument Serif` display typography, tactile `2px` ink borders, hard offset shadows, pastel color-blocked project frames, and a scrolling marquee ticker.
+- **Luxury Noir Editorial (Dark Toggle):** Matte obsidian (`#09090B`), sleek `1px` architectural borders, gallery warm ivory text (`#F4F2ED`), champagne gold (`#E8C589`), and ice-cobalt (`#93C5FD`) accents.
+- **Smooth Transitions:** Theme switching uses the native **View Transitions API** with FOUC prevention and full `prefers-reduced-motion` support.
+
+---
+
+## Core Features
+
+- **Editorial Masthead & Dossier Hero:** Live IST clock, availability badge, framed portrait, verified engineering metrics, and a scrolling marquee ribbon.
+- **Filterable Shipped Archive (`#projects`):** Category filters (`All`, `Full-Stack`, `AI & Security`, `Web`, `Automation`), hairline editorial hover index, color-blocked flagship showcase cards with real live screenshots, and a compact strip of additional live deployments.
+- **Interactive System Architecture Modals:** Native `<dialog>` overlays featuring animated SVG data-flow connectors, clickable pipeline stage inspection, lazy-loaded showcase video (`preload="metadata"`), and interactive client-side demos:
+  - *AI Phishing Detection Pipeline Demo* (`Safe URL`, `Phishing URL`, `SSRF Attempt`)
+  - *Agentic RAG Guardrail Demo* (`Grounded Query`, `PII Masking`, `Injection Guard`)
+- **Inline Resume Preview Modal:** Preview the ATS PDF directly inside a responsive modal without forcing a download.
+- **`⌘K` / `Ctrl+K` Command Palette & Recruiter AI Assistant:** Keyboard navigation for quick jumps, actions, and grounded Q&A presets (with automatic offline fallback).
+- **Live GitHub Pulse:** Server-cached repository stats and language distribution (`revalidate: 3600`) with a graceful static fallback.
+- **Contact Form:** Client-side validation, honeypot spam guard, and flexible delivery handling with `mailto:` fallback.
+- **SEO & Web Standards:** Dynamic `opengraph-image.tsx`, `sitemap.ts`, `robots.ts`, `manifest.ts`, custom branded `not-found.tsx`, `Person` JSON-LD schema, and native scroll-driven CSS animations.
+
+---
+
+## Tech Stack
+
+| Layer | Technologies |
+| :--- | :--- |
+| **Framework** | Next.js 15 (App Router), React 19 |
+| **Language** | TypeScript (`strict: true`) |
+| **Styling** | Tailwind CSS v4, CSS Custom Properties |
+| **Typography** | `Instrument Serif`, `Plus Jakarta Sans`, `JetBrains Mono` (`next/font/google`) |
+| **Animation & Icons** | Motion (`motion/react`), Lucide React |
+| **Deployment** | Vercel (Hobby Tier Compatible) |
+
+---
+
+## Project Structure
+
+```text
+├── public/
+│   ├── images/projects/        # Real dashboard & live site screenshots
+│   ├── videos/                 # Lazy-loaded showcase video reel
+│   ├── favicon.svg             # Brand monogram favicon
+│   └── Sohit_Kumar_Resume_ATS.pdf
+├── src/
+│   ├── app/
+│   │   ├── api/ask/            # Grounded recruiter Q&A route
+│   │   ├── api/contact/        # Multi-channel contact route
+│   │   ├── globals.css         # Dual-theme design tokens & motion rules
+│   │   ├── icon.svg            # App Router favicon
+│   │   ├── layout.tsx          # Fonts, SEO metadata, JSON-LD, theme init
+│   │   ├── manifest.ts         # Web App Manifest
+│   │   ├── not-found.tsx       # Branded 404 page
+│   │   ├── opengraph-image.tsx # Dynamic 1200×630 social preview card
+│   │   ├── page.tsx            # Main portfolio entry page
+│   │   ├── robots.ts           # Robots directives
+│   │   └── sitemap.ts          # Dynamic XML sitemap
+│   ├── components/             # Modular UI sections & native <dialog> modals
+│   ├── data/portfolio.ts       # Single source of truth for portfolio content
+│   └── lib/                    # GitHub data loader & local Q&A matcher
+├── .env.example                # Variable names template (values omitted)
+├── next.config.ts
+├── package.json
+└── tsconfig.json
+```
+
+---
 
 ## Local Development
 
-```powershell
-$env:NPM_CONFIG_CACHE='D:\Portfolio\.npm-cache'
+```bash
+git clone https://github.com/Necro000/PORTFOLIO-27.git
+cd PORTFOLIO-27
 npm install
 npm run dev
 ```
 
-Open `http://localhost:3000`.
+Open `http://localhost:3000` in your browser.
 
-### Quality Checks
+### Verification Commands
 
-```powershell
+```bash
 npm run typecheck
 npm run build
 ```
 
-## Optional Environment Variables
+---
 
-Create `.env.local` (never commit it) or configure on Vercel:
+## Deployment
 
-- `GROQ_API_KEY` — Enables live Groq (`llama-3.1-8b-instant`) responses in `POST /api/ask` for the `⌘K` Recruiter Assistant. Without it, the grounded deterministic matcher handles all questions offline at ₹0 cost.
-- `NEXT_PUBLIC_FORMSPREE_ID` — Enables silent contact form submission via Formspree. Without it, the form opens a formatted `mailto:sohit8844@gmail.com` draft.
-- `NEXT_PUBLIC_SITE_URL` — Canonical URL used in `metadataBase`, `sitemap.ts`, and `robots.ts` (optional).
+Import this repository directly into **Vercel** — Next.js is detected automatically and builds out of the box with zero required secrets.
 
-## Pushing to a New GitHub Repo & Deploying to Vercel
+If you want to enable optional server integrations, define your own values in your hosting environment using the variable names listed in `.env.example`. **Never commit `.env` or `.env.local` files to version control.**
 
-```powershell
-git add .
-git commit -m "feat: 2027 flagship full-stack & agentic AI portfolio"
-git remote add origin https://github.com/Necro000/PORTFOLIO-27.git
-git push -u origin main
-```
+---
 
-Then import `Necro000/PORTFOLIO-27` in Vercel as a brand-new Next.js project.
+## License
+
+Built and maintained by **Sohit Kumar** (`@Necro000`).
