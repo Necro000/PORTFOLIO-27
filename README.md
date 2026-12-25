@@ -1,4 +1,4 @@
-# Sohit Kumar — 2027 Flagship Portfolio (`Portfolio-27`)
+# Sohit Kumar — 2027 Flagship Portfolio (`portfolio-27`)
 
 A modern, high-craft engineering portfolio showcasing full-stack web platforms and agentic AI systems. Built with **Next.js App Router**, **React 19**, **TypeScript**, **Tailwind CSS v4**, and **Motion**.
 
@@ -75,8 +75,8 @@ A modern, high-craft engineering portfolio showcasing full-stack web platforms a
 ## Local Development
 
 ```bash
-git clone https://github.com/Necro000/Portfolio-27.git
-cd Portfolio-27
+git clone https://github.com/Necro000/portfolio-27.git
+cd portfolio-27
 npm install
 npm run dev
 ```

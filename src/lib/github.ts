@@ -122,7 +122,7 @@ const KNOWN_REPO_DESCRIPTIONS: Record<string, string> = {
     "Online assessment platform with anti-cheat checks and server-authoritative grading.",
   "ai-trading-research-assistant":
     "AI-powered market research synthesis and analysis assistant.",
-  "Portfolio-27":
+  "portfolio-27":
     "2027 flagship portfolio repository built with Next.js, TypeScript, Tailwind CSS v4 & Agentic AI Q&A.",
   Portfolio:
     "Previous interactive 3D web portfolio repository (preserved separately).",
