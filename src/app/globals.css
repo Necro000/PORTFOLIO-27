@@ -1,0 +1,313 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-space-grotesk), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, monospace;
+}
+
+:root,
+[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #07090F;
+  --bg-elevated: #0D111C;
+  --bg-subtle: #111626;
+  --surface-glass: rgba(13, 17, 28, 0.78);
+  --surface-pill: rgba(255, 255, 255, 0.045);
+  --border: rgba(255, 255, 255, 0.085);
+  --border-strong: rgba(255, 255, 255, 0.14);
+  --border-hover: rgba(245, 158, 11, 0.42);
+  --text-primary: #F8FAFC;
+  --text-secondary: #94A3B8;
+  --text-muted: #71829A;
+  --accent: #F59E0B;
+  --accent-soft: rgba(245, 158, 11, 0.14);
+  --accent-ink: #07090F;
+  --accent-2: #38BDF8;
+  --accent-2-soft: rgba(56, 189, 248, 0.13);
+  --emerald: #10B981;
+  --emerald-soft: rgba(16, 185, 129, 0.14);
+  --dot-color: rgba(148, 163, 184, 0.11);
+  --spot-color: rgba(245, 158, 11, 0.11);
+  --aurora-a: rgba(245, 158, 11, 0.12);
+  --aurora-b: rgba(56, 189, 248, 0.11);
+  --shadow-card: 0 18px 44px -26px rgba(0, 0, 0, 0.85);
+  --shadow-modal: 0 28px 80px -20px rgba(0, 0, 0, 0.9);
+}
+
+[data-theme="light"] {
+  color-scheme: light;
+  --bg: #F8FAFC;
+  --bg-elevated: #FFFFFF;
+  --bg-subtle: #F1F5F9;
+  --surface-glass: rgba(255, 255, 255, 0.88);
+  --surface-pill: rgba(15, 23, 42, 0.045);
+  --border: rgba(15, 23, 42, 0.1);
+  --border-strong: rgba(15, 23, 42, 0.18);
+  --border-hover: rgba(217, 119, 6, 0.48);
+  --text-primary: #0F172A;
+  --text-secondary: #475569;
+  --text-muted: #5B6B82;
+  --accent: #B45309;
+  --accent-soft: rgba(217, 119, 6, 0.11);
+  --accent-ink: #FFFFFF;
+  --accent-2: #0369A1;
+  --accent-2-soft: rgba(2, 132, 199, 0.11);
+  --emerald: #047857;
+  --emerald-soft: rgba(5, 150, 105, 0.11);
+  --dot-color: rgba(15, 23, 42, 0.075);
+  --spot-color: rgba(217, 119, 6, 0.075);
+  --aurora-a: rgba(245, 158, 11, 0.11);
+  --aurora-b: rgba(56, 189, 248, 0.11);
+  --shadow-card: 0 18px 40px -28px rgba(15, 23, 42, 0.22);
+  --shadow-modal: 0 28px 80px -22px rgba(15, 23, 42, 0.34);
+}
+
+html {
+  scroll-behavior: smooth;
+  overflow-x: clip;
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  transition: background-color 220ms ease, color 220ms ease;
+}
+
+.font-display {
+  font-family: var(--font-display);
+  letter-spacing: -0.035em;
+}
+
+.font-mono-tech {
+  font-family: var(--font-mono);
+}
+
+/* Architectural dot-grid backdrop */
+.bg-architectural-grid {
+  background-image: radial-gradient(var(--dot-color) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+/* GPU-composited ambient aurora blobs */
+@keyframes aurora-drift-a {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0.72;
+  }
+  50% {
+    transform: translate3d(4vw, 3vh, 0) scale(1.06);
+    opacity: 0.9;
+  }
+}
+
+@keyframes aurora-drift-b {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0.68;
+  }
+  50% {
+    transform: translate3d(-4vw, 4vh, 0) scale(1.08);
+    opacity: 0.88;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .aurora-a {
+    animation: aurora-drift-a 16s ease-in-out infinite;
+  }
+  .aurora-b {
+    animation: aurora-drift-b 20s ease-in-out infinite;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}
+
+/* View Transition theme cross-fade */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 280ms;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Mouse-tracking Bento Spotlight Card */
+.spotlight-card {
+  position: relative;
+  background-color: var(--bg-elevated);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-card);
+  transition: border-color 220ms ease, transform 220ms ease, background-color 220ms ease;
+}
+
+.spotlight-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 260ms ease;
+  background: radial-gradient(
+    420px circle at var(--spot-x, 50%) var(--spot-y, 50%),
+    var(--spot-color),
+    transparent 65%
+  );
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .spotlight-card:hover {
+    border-color: var(--border-hover);
+  }
+  .spotlight-card:hover::before {
+    opacity: 1;
+  }
+}
+
+/* Native Scroll Progress Hairline (Modern Web Guidance) */
+#scroll-progress-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 60;
+  height: 2px;
+  width: 100%;
+  transform-origin: 0 50%;
+  transform: scaleX(0);
+  background: linear-gradient(90deg, var(--accent), var(--accent-2));
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: scroll()) {
+    @keyframes grow-scroll-progress {
+      from {
+        transform: scaleX(0);
+      }
+      to {
+        transform: scaleX(1);
+      }
+    }
+
+    #scroll-progress-bar {
+      animation: grow-scroll-progress auto linear;
+      animation-timeline: scroll(root);
+    }
+  }
+}
+
+/* Native <dialog> Modal Layer (Modern Web Guidance) */
+dialog.portfolio-dialog {
+  margin: auto;
+  padding: 0;
+  border: 1px solid var(--border-strong);
+  border-radius: 1.25rem;
+  background: var(--bg-elevated);
+  color: var(--text-primary);
+  box-shadow: var(--shadow-modal);
+  max-height: min(90dvh, 860px);
+  overflow: auto;
+}
+
+dialog.portfolio-dialog:modal {
+  overscroll-behavior: contain;
+}
+
+dialog.portfolio-dialog::backdrop {
+  overflow: hidden;
+  overscroll-behavior: contain;
+  background: rgba(4, 6, 12, 0.72);
+  backdrop-filter: blur(8px);
+}
+
+[data-theme="light"] dialog.portfolio-dialog::backdrop {
+  background: rgba(15, 23, 42, 0.44);
+}
+
+dialog.portfolio-dialog[open] {
+  animation: dialog-in 200ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes dialog-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  dialog.portfolio-dialog[open] {
+    animation: none;
+  }
+}
+
+/* Subtle pulsing status indicator */
+@keyframes pulse-ring {
+  0% {
+    transform: scale(0.9);
+    opacity: 0.75;
+  }
+  70% {
+    transform: scale(1.9);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.9);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .status-pulse::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 9999px;
+    background: var(--emerald);
+    animation: pulse-ring 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  }
+}
+
+/* Accessible focus rings */
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* Skip link */
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  z-index: 100;
+  padding: 0.75rem 1.25rem;
+  border-radius: 0 0 0.75rem 0;
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-weight: 600;
+}
+
+.skip-link:focus {
+  left: 0;
+}
+
+/* Anchor scroll margin under floating navbar */
+section[id] {
+  scroll-margin-top: 6rem;
+}

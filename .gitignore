@@ -1,0 +1,38 @@
+# Dependencies
+node_modules/
+.npm-cache/
+
+# Next.js & build outputs
+.next/
+out/
+build/
+coverage/
+next-env.d.ts
+*.tsbuildinfo
+
+# Environment variables, secrets & keys
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Vercel & local tooling
+.vercel/
+*.log
+npm-debug.log*
+
+# Internal local blueprint (contains local machine paths)
+PORTFOLIO_2027_MASTER_BLUEPRINT.md
+
+# Playwright / visual QA artifacts
+qa_*.png
+
+# Editor & OS files
+.vscode/
+.idea/
+Thumbs.db
+.DS_Store
+Desktop.ini
