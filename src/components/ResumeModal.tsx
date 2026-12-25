@@ -69,7 +69,7 @@ export function ResumeModal({ open, onClose }: ResumeModalProps) {
     >
       {open && (
         <div className="flex h-[min(86dvh,800px)] flex-col">
-          <div className="flex flex-wrap items-center justify-between gap-3 border-b-2 border-[var(--border-ink)] bg-[var(--butter-soft)] px-5 py-3.5">
+          <div className="flex flex-wrap items-center justify-between gap-3 border-b-2 border-[var(--border-ink)] bg-[var(--modal-header-bg)] px-5 py-3.5">
             <div className="flex items-center gap-2.5">
               <FileText className="h-4 w-4 text-[var(--accent)]" aria-hidden="true" />
               <h1

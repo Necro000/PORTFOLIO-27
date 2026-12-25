@@ -133,7 +133,7 @@ export function HeroBento() {
               <button
                 type="button"
                 onClick={() => setResumeOpen(true)}
-                className="brutal-btn inline-flex h-12 items-center justify-center gap-2 rounded-xl bg-[var(--butter)] px-5 text-sm font-bold text-[#141210]"
+                className="brutal-btn inline-flex h-12 items-center justify-center gap-2 rounded-xl bg-[var(--stamp-bg)] px-5 text-sm font-bold text-[var(--stamp-fg)]"
               >
                 <Eye className="h-4 w-4" aria-hidden="true" />
                 Preview Resume
@@ -174,8 +174,8 @@ export function HeroBento() {
           {/* Right Neo-Brutalist Editorial Dossier Card */}
           <div className="lg:col-span-5">
             <div className="brutal-card brutal-card-lg overflow-hidden rounded-2xl">
-              {/* Butter top masthead strip */}
-              <div className="flex items-center justify-between border-b-2 border-[var(--border-ink)] bg-[var(--butter)] px-5 py-2.5 font-mono-tech text-[11px] font-bold uppercase tracking-wider text-[#141210]">
+              {/* Top masthead strip */}
+              <div className="flex items-center justify-between border-b-2 border-[var(--border-ink)] bg-[var(--stamp-bg)] px-5 py-2.5 font-mono-tech text-[11px] font-bold uppercase tracking-wider text-[var(--stamp-fg)]">
                 <span>Dossier // 2027</span>
                 <span>★ IIT Roorkee</span>
               </div>
@@ -232,7 +232,7 @@ export function HeroBento() {
                 </div>
 
                 {/* Editorial Terminal Footer */}
-                <div className="flex items-center justify-between rounded-xl border-2 border-[var(--border-ink)] bg-[#141210] px-4 py-2.5 font-mono-tech text-xs text-[#F5F0E6]">
+                <div className="flex items-center justify-between rounded-xl border-2 border-[var(--border-ink)] bg-[var(--terminal-bg)] px-4 py-2.5 font-mono-tech text-xs text-[var(--terminal-fg)]">
                   <div className="flex items-center gap-2">
                     <span className="text-[var(--butter)]">$</span>
                     <span>status:</span>
@@ -240,7 +240,7 @@ export function HeroBento() {
                       ready_to_ship
                     </span>
                   </div>
-                  <span className="text-[10px] text-[#C6BCAD]">VOL. 27</span>
+                  <span className="text-[10px] opacity-70">VOL. 27</span>
                 </div>
               </div>
             </div>
@@ -251,13 +251,13 @@ export function HeroBento() {
       {/* Signature Neo-Brutalist Editorial Marquee Ticker */}
       <div
         aria-hidden="true"
-        className="marquee-wrap overflow-hidden border-y-2 border-[var(--border-ink)] bg-[var(--butter)] py-3 text-[#141210]"
+        className="marquee-wrap overflow-hidden border-y-2 border-[var(--border-ink)] bg-[var(--marquee-bg)] py-3 text-[var(--marquee-fg)]"
       >
         <div className="marquee-track font-mono-tech text-xs font-bold uppercase tracking-[0.22em]">
           {[...MARQUEE_ITEMS, ...MARQUEE_ITEMS].map((item, idx) => (
             <span key={`${item}-${idx}`} className="inline-flex items-center gap-5 px-5">
               <span>{item}</span>
-              <span className="text-[var(--accent)]">★</span>
+              <span className="text-[var(--marquee-star)]">★</span>
             </span>
           ))}
         </div>

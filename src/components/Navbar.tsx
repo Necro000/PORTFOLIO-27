@@ -57,7 +57,7 @@ export function Navbar() {
         <a
           href="#top"
           onClick={() => setActiveId("")}
-          className="brutal-btn font-editorial inline-flex h-9 items-center rounded-xl bg-[var(--butter)] px-3 text-xl italic font-normal leading-none text-[#141210]"
+          className="brutal-btn font-editorial inline-flex h-9 items-center rounded-xl bg-[var(--stamp-bg)] px-3 text-xl italic font-normal leading-none text-[var(--stamp-fg)]"
         >
           SK<span className="text-[var(--accent)] not-italic font-sans font-black">.</span>
         </a>

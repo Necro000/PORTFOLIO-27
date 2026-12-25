@@ -60,11 +60,11 @@ export function GitHubPulse({ data }: { data: GitHubPulseData }) {
                 Public Repos
               </p>
             </div>
-            <div className="rounded-xl border-2 border-[var(--border-ink)] bg-[var(--butter)] p-3.5 text-[#141210]">
+            <div className="rounded-xl border-2 border-[var(--border-ink)] bg-[var(--stamp-bg)] p-3.5 text-[var(--stamp-fg)]">
               <p className="font-editorial text-5xl leading-none">
                 {data.topLanguages.length}
               </p>
-              <p className="font-mono-tech mt-2 text-[10px] font-bold uppercase tracking-wider text-[#4A453E]">
+              <p className="font-mono-tech mt-2 text-[10px] font-bold uppercase tracking-wider opacity-75">
                 Core Langs
               </p>
             </div>

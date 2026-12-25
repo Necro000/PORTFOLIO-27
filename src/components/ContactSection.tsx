@@ -178,7 +178,7 @@ export function ContactSection() {
               <button
                 type="button"
                 onClick={copyEmail}
-                className="brutal-btn flex w-full items-center justify-between gap-3 rounded-xl bg-[var(--butter)] px-4 py-3 text-left text-[#141210]"
+                className="brutal-btn flex w-full items-center justify-between gap-3 rounded-xl bg-[var(--stamp-bg)] px-4 py-3 text-left text-[var(--stamp-fg)]"
               >
                 <span className="inline-flex min-w-0 items-center gap-2.5 text-sm font-bold">
                   <Mail className="h-4 w-4 shrink-0" aria-hidden="true" />
@@ -189,8 +189,8 @@ export function ContactSection() {
                 <span className="inline-flex shrink-0 items-center gap-1 font-mono-tech text-[11px] font-bold">
                   {copied ? (
                     <>
-                      <Check className="h-3.5 w-3.5 text-[#1F7A52]" aria-hidden="true" />
-                      <span className="text-[#1F7A52]">Copied</span>
+                      <Check className="h-3.5 w-3.5 text-[var(--emerald)]" aria-hidden="true" />
+                      <span className="text-[var(--emerald)]">Copied</span>
                     </>
                   ) : (
                     <>

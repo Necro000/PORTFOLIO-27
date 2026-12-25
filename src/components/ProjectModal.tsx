@@ -328,13 +328,13 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
       {project && (
         <div className="flex flex-col">
           {/* Header */}
-          <div className="sticky top-0 z-10 flex items-start justify-between gap-4 border-b-2 border-[var(--border-ink)] bg-[var(--butter-soft)] px-5 py-4 sm:px-7">
+          <div className="sticky top-0 z-10 flex items-start justify-between gap-4 border-b-2 border-[var(--border-ink)] bg-[var(--modal-header-bg)] px-5 py-4 sm:px-7">
             <div className="space-y-1.5">
               <div className="flex flex-wrap items-center gap-2">
                 <span className="font-mono-tech rounded-full border border-[var(--border-ink)] bg-[var(--bg-elevated)] px-2.5 py-0.5 text-[11px] font-bold text-[var(--text-primary)]">
                   {project.category}
                 </span>
-                <span className="font-mono-tech rounded-full border border-[var(--border-ink)] bg-[var(--butter)] px-2.5 py-0.5 text-[11px] font-bold text-[#141210]">
+                <span className="font-mono-tech rounded-full border border-[var(--border-ink)] bg-[var(--stamp-bg)] px-2.5 py-0.5 text-[11px] font-bold text-[var(--stamp-fg)]">
                   {project.badge}
                 </span>
               </div>
