@@ -153,6 +153,9 @@ export async function getGitHubPulse(): Promise<GitHubPulseData> {
     const headers: HeadersInit = {
       Accept: "application/vnd.github+json",
       "User-Agent": "sohit-portfolio-2027",
+      ...(process.env.GITHUB_TOKEN
+        ? { Authorization: `Bearer ${process.env.GITHUB_TOKEN}` }
+        : {}),
     };
 
     const [userRes, reposRes] = await Promise.all([

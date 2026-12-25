@@ -15,6 +15,34 @@ export function answerRecruiterQuestion(rawQuestion: string): LocalAiResponse {
     };
   }
 
+  // Recruiter Pitch Presets
+  if (/why hire.*full[- ]?stack|full[- ]?stack.*pitch/.test(q)) {
+    return {
+      answer:
+        "Sohit ships complete production systems end-to-end — not toy demos. He delivered a real UK contractor site (SS Building Services Luton Ltd), architected Orbit (Next.js 15, Express, PostgreSQL, Redis/BullMQ, AWS S3 multipart, 10-version history, Docker), and built the AI Code Review Assistant (multi-language static analyzers + Socket.io realtime rooms + OAuth 2.0 + Prisma). MCA 8.67 CGPA, immediate joiner.",
+      tags: ["End-to-End", "Next.js + Node", "AWS S3 + Docker"],
+      relatedSection: "#projects",
+    };
+  }
+
+  if (/why hire.*(ai|agentic)|agentic.*pitch/.test(q)) {
+    return {
+      answer:
+        "Sohit pairs solid software engineering with applied Agentic AI trained at IIT Roorkee (iHUB Divyasampark). He shipped Naukri-Support (LangGraph RAG + MCP server, calibrated 0.4296 cosine threshold, PII masking, prompt-injection defense, SQLite checkpointing) and the AI Phishing Detection Platform (91.06% accuracy, 94.81% recall, <1.5ms inference on 235k+ URLs, tiered VirusTotal caching, Supabase RLS).",
+      tags: ["IIT Roorkee", "LangGraph + MCP", "91.06% Acc"],
+      relatedSection: "#projects",
+    };
+  }
+
+  if (/30[- ]?sec|executive summary|quick summary|tldr|pitch/.test(q)) {
+    return {
+      answer:
+        "Sohit Kumar — MCA (8.67 CGPA) & IIT Roorkee Agentic Systems trainee with Innovexis internship experience, live UK client delivery, and 9+ deployed apps spanning Next.js/TypeScript/PostgreSQL full-stack platforms and LangGraph/RAG/MCP AI systems. Immediate joiner, open to Remote, Hybrid, or Relocation.",
+      tags: ["8.67 MCA", "9+ Live Apps", "Immediate Joiner"],
+      relatedSection: "#experience",
+    };
+  }
+
   // Availability / Relocation / Immediate joiner
   if (
     /relocat|remote|hybrid|notice|join|availab|hire|hiring|location|where|punjab/.test(

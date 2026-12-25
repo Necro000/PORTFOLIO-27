@@ -7,6 +7,7 @@ import {
   Command,
   Copy,
   Download,
+  FileText,
   Github,
   Linkedin,
   Send,
@@ -37,10 +38,12 @@ interface AskResult {
 }
 
 const SUGGESTED_QUESTIONS = [
+  "30-Second Executive Summary",
+  "Why hire Sohit for Full-Stack?",
+  "Why hire Sohit for Agentic AI?",
   "What AI projects has he built?",
   "Is he open to relocate?",
   "What's his backend stack?",
-  "Tell me about his UK client project",
 ];
 
 export function CommandPalette() {
@@ -112,6 +115,16 @@ export function CommandPalette() {
           document.documentElement.dataset.theme === "light" ? "light" : "dark";
         applyPortfolioTheme(current === "dark" ? "light" : "dark");
         closePalette();
+      },
+    },
+    {
+      id: "preview-resume",
+      label: "Preview ATS Resume (Inline PDF)",
+      hint: "Modal Viewer",
+      icon: FileText,
+      action: () => {
+        closePalette();
+        window.dispatchEvent(new CustomEvent("open-resume-modal"));
       },
     },
     {

@@ -290,6 +290,74 @@ dialog.portfolio-dialog[open] {
   outline-offset: 2px;
 }
 
+/* Native CSS Scroll-Driven View Reveals (compositor-only, opacity stays 1) */
+@media (prefers-reduced-motion: no-preference) {
+  @supports ((animation-timeline: view()) and (animation-range: entry)) {
+    @keyframes card-scroll-glide {
+      from {
+        transform: translate3d(0, 18px, 0) scale(0.985);
+      }
+      to {
+        transform: translate3d(0, 0, 0) scale(1);
+      }
+    }
+
+    .scroll-reveal {
+      animation: card-scroll-glide auto linear both;
+      animation-timeline: view(block);
+      animation-range: entry 0% entry 26%;
+    }
+  }
+}
+
+/* Animated Border-Beam Shimmer for Hero Engineering Bento Card */
+@property --beam-angle {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+
+@keyframes beam-spin {
+  to {
+    --beam-angle: 360deg;
+  }
+}
+
+.hero-beam-wrap {
+  position: relative;
+  border-radius: 1.0625rem;
+  padding: 1px;
+  background: var(--border);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero-beam-wrap {
+    background: conic-gradient(
+      from var(--beam-angle),
+      var(--border) 0deg,
+      var(--border) 250deg,
+      var(--accent) 300deg,
+      var(--accent-2) 335deg,
+      var(--border) 360deg
+    );
+    animation: beam-spin 8s linear infinite;
+  }
+}
+
+/* Animated SVG flow arrows in System Architecture Modal */
+@keyframes arch-flow-dash {
+  to {
+    stroke-dashoffset: -16;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .arch-flow-line {
+    stroke-dasharray: 4 4;
+    animation: arch-flow-dash 1.2s linear infinite;
+  }
+}
+
 /* Skip link */
 .skip-link {
   position: absolute;

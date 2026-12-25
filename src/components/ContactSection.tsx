@@ -18,12 +18,14 @@ export function ContactSection() {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [message, setMessage] = useState("");
+  const [website, setWebsite] = useState(""); // honeypot
   const [submitting, setSubmitting] = useState(false);
   const [feedback, setFeedback] = useState<{
     type: "success" | "info" | "error";
     text: string;
   } | null>(null);
 
+  const web3FormsKey = process.env.NEXT_PUBLIC_WEB3FORMS_KEY;
   const formspreeId = process.env.NEXT_PUBLIC_FORMSPREE_ID;
 
   const copyEmail = async () => {
@@ -36,13 +38,76 @@ export function ContactSection() {
     }
   };
 
+  const resetForm = () => {
+    setName("");
+    setEmail("");
+    setMessage("");
+    setWebsite("");
+  };
+
   const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     setFeedback(null);
+    setSubmitting(true);
 
-    if (formspreeId) {
-      setSubmitting(true);
-      try {
+    try {
+      // 1. Try server-side multi-channel route (Resend + Telegram + ntfy)
+      const apiRes = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ name, email, message, website }),
+      });
+
+      const apiData = (await apiRes.json()) as {
+        ok?: boolean;
+        mode?: "delivered" | "mailto_fallback";
+        channels?: string[];
+        error?: string;
+      };
+
+      if (apiRes.ok && apiData.mode === "delivered") {
+        const channelList = (apiData.channels || []).join(" + ");
+        setFeedback({
+          type: "success",
+          text: channelList
+            ? `Message delivered via ${channelList}! Sohit will reply shortly.`
+            : "Message delivered! Sohit will reply shortly.",
+        });
+        resetForm();
+        return;
+      }
+
+      if (!apiRes.ok && apiData.error) {
+        setFeedback({ type: "error", text: apiData.error });
+        return;
+      }
+
+      // 2. Fallback: Web3Forms (client key)
+      if (web3FormsKey) {
+        const res = await fetch("https://api.web3forms.com/submit", {
+          method: "POST",
+          headers: { "Content-Type": "application/json", Accept: "application/json" },
+          body: JSON.stringify({
+            access_key: web3FormsKey,
+            name,
+            email,
+            message,
+            subject: `Portfolio Inquiry from ${name}`,
+          }),
+        });
+        const data = (await res.json()) as { success?: boolean };
+        if (res.ok && data.success) {
+          setFeedback({
+            type: "success",
+            text: "Message sent! Sohit will receive an instant email alert.",
+          });
+          resetForm();
+          return;
+        }
+      }
+
+      // 3. Fallback: Formspree
+      if (formspreeId) {
         const res = await fetch(`https://formspree.io/f/${formspreeId}`, {
           method: "POST",
           headers: {
@@ -51,36 +116,36 @@ export function ContactSection() {
           },
           body: JSON.stringify({ name, email, message }),
         });
-        if (!res.ok) throw new Error("Form submission failed");
-        setFeedback({
-          type: "success",
-          text: "Message sent! Sohit will reply shortly.",
-        });
-        setName("");
-        setEmail("");
-        setMessage("");
-      } catch {
-        setFeedback({
-          type: "error",
-          text: `Could not send automatically. Please email ${PROFILE.email} directly.`,
-        });
-      } finally {
-        setSubmitting(false);
+        if (res.ok) {
+          setFeedback({
+            type: "success",
+            text: "Message sent! Sohit will reply shortly.",
+          });
+          resetForm();
+          return;
+        }
       }
-      return;
-    }
 
-    const subject = encodeURIComponent(
-      `Portfolio Inquiry from ${name.trim() || "Recruiter"}`
-    );
-    const body = encodeURIComponent(
-      `Name: ${name.trim()}\nEmail: ${email.trim()}\n\n${message.trim()}`
-    );
-    window.location.href = `mailto:${PROFILE.email}?subject=${subject}&body=${body}`;
-    setFeedback({
-      type: "info",
-      text: `Opening your email client to send a draft to ${PROFILE.email}.`,
-    });
+      // 4. Default zero-config mailto fallback
+      const subject = encodeURIComponent(
+        `Portfolio Inquiry from ${name.trim() || "Recruiter"}`
+      );
+      const body = encodeURIComponent(
+        `Name: ${name.trim()}\nEmail: ${email.trim()}\n\n${message.trim()}`
+      );
+      window.location.href = `mailto:${PROFILE.email}?subject=${subject}&body=${body}`;
+      setFeedback({
+        type: "info",
+        text: `Opening your email client to send a draft to ${PROFILE.email}.`,
+      });
+    } catch {
+      setFeedback({
+        type: "error",
+        text: `Could not send right now. Please email ${PROFILE.email} directly.`,
+      });
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   return (
@@ -169,6 +234,18 @@ export function ContactSection() {
 
           {/* Right accessible contact form */}
           <form onSubmit={handleSubmit} className="space-y-4 lg:col-span-7">
+            {/* Hidden honeypot input for spam bots */}
+            <input
+              type="text"
+              name="website"
+              value={website}
+              onChange={(e) => setWebsite(e.target.value)}
+              tabIndex={-1}
+              autoComplete="off"
+              aria-hidden="true"
+              className="hidden"
+            />
+
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
               <div className="space-y-1.5">
                 <label
@@ -252,7 +329,7 @@ export function ContactSection() {
                 {submitting ? "Sending..." : "Send Message"}
               </button>
               <span className="font-mono-tech text-[11px] text-[var(--text-muted)]">
-                {formspreeId ? "Direct Formspree delivery" : "Instant mailto draft fallback"}
+                API-ready • Email + Instant Push Alerts
               </span>
             </div>
           </form>
@@ -261,7 +338,11 @@ export function ContactSection() {
 
       <footer className="mt-10 flex flex-col items-center justify-between gap-3 border-t border-[var(--border)] pt-6 text-xs text-[var(--text-muted)] sm:flex-row">
         <p>
-          © 2026–2027 <span className="font-medium text-[var(--text-secondary)]">{PROFILE.name}</span>. All rights reserved.
+          © 2026–2027{" "}
+          <span className="font-medium text-[var(--text-secondary)]">
+            {PROFILE.name}
+          </span>
+          . All rights reserved.
         </p>
         <p className="font-mono-tech">
           Next.js • TypeScript • Tailwind CSS v4 • Motion

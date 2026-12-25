@@ -24,6 +24,7 @@ export interface FlagshipProject {
   liveUrl?: string;
   githubUrl?: string;
   videoUrl?: string;
+  videoPoster?: string;
   previewImage?: string;
   previewKind: "image" | "ss-building" | "naukri-rag" | "code-review" | "video-engine";
   accent: "amber" | "cyan" | "emerald";
@@ -112,7 +113,9 @@ export const FLAGSHIP_PROJECTS: FlagshipProject[] = [
     stack: ["React", "Vite", "Tailwind CSS", "TypeScript", "Google Antigravity"],
     liveUrl: "https://ssbuildingserviceslutonltd.co.uk",
     videoUrl: "/videos/ss-building-showcase.mp4",
-    previewKind: "ss-building",
+    videoPoster: "/images/projects/ss-building.png",
+    previewImage: "/images/projects/ss-building.png",
+    previewKind: "image",
     accent: "amber",
     architectureSteps: [
       { step: "01", label: "Client Brief", detail: "Scope, services & UK brand direction" },
@@ -276,7 +279,8 @@ export const FLAGSHIP_PROJECTS: FlagshipProject[] = [
     ],
     liveUrl: "https://ai-code-review-assistant-lyart-kappa.vercel.app",
     githubUrl: "https://github.com/Necro000/Ai-Code-Review-Assistant",
-    previewKind: "code-review",
+    previewImage: "/images/projects/ai-code-review.png",
+    previewKind: "image",
     accent: "amber",
     architectureSteps: [
       { step: "01", label: "GitHub OAuth PR", detail: "Authenticate & ingest pull request diff" },

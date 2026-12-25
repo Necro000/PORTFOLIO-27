@@ -35,10 +35,16 @@ function ProjectPreview({ project }: { project: FlagshipProject }) {
           sizes="(max-width: 768px) 100vw, 560px"
           className="object-cover object-top transition duration-500 group-hover:scale-[1.03]"
         />
-        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/45 via-transparent to-transparent" />
+        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent" />
         <span className="font-mono-tech absolute bottom-2.5 left-2.5 rounded-full border border-white/20 bg-black/65 px-2.5 py-0.5 text-[10px] font-medium text-white backdrop-blur">
           {project.badge}
         </span>
+        {project.videoUrl && (
+          <span className="font-mono-tech absolute bottom-2.5 right-2.5 inline-flex items-center gap-1 rounded-full border border-amber-400/45 bg-black/75 px-2.5 py-0.5 text-[10px] font-semibold text-amber-300 backdrop-blur">
+            <Play className="h-2.5 w-2.5 fill-amber-400 text-amber-400" aria-hidden="true" />
+            Watch Reel
+          </span>
+        )}
       </div>
     );
   }
@@ -227,9 +233,9 @@ export function ProjectsShowcase() {
             key={project.id}
             layout="position"
             transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
-            className="group flex"
+            className="scroll-reveal group flex"
           >
-            <SpotlightCard className="flex w-full flex-col justify-between gap-4 p-4 sm:p-5">
+            <SpotlightCard tilt className="flex w-full flex-col justify-between gap-4 p-4 sm:p-5">
               <div className="space-y-4">
                 <button
                   type="button"

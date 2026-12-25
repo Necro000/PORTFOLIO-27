@@ -1,18 +1,45 @@
 "use client";
 
 import { Command, Menu, X } from "lucide-react";
-import { useState } from "react";
+import { motion } from "motion/react";
+import { useEffect, useState } from "react";
 import { ThemeToggle } from "@/components/ThemeToggle";
 
 const NAV_LINKS = [
-  { href: "#projects", label: "Projects" },
-  { href: "#skills", label: "Skills" },
-  { href: "#experience", label: "Experience" },
-  { href: "#contact", label: "Contact" },
+  { id: "projects", href: "#projects", label: "Projects" },
+  { id: "skills", href: "#skills", label: "Skills" },
+  { id: "experience", href: "#experience", label: "Experience" },
+  { id: "contact", href: "#contact", label: "Contact" },
 ];
 
 export function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [activeId, setActiveId] = useState<string>("");
+
+  useEffect(() => {
+    const sections = NAV_LINKS.map((l) => document.getElementById(l.id)).filter(
+      (el): el is HTMLElement => el !== null
+    );
+    if (sections.length === 0) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries
+          .filter((entry) => entry.isIntersecting)
+          .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
+        if (visible[0]) {
+          setActiveId(visible[0].target.id);
+        }
+      },
+      {
+        rootMargin: "-25% 0px -55% 0px",
+        threshold: [0.1, 0.35, 0.6],
+      }
+    );
+
+    sections.forEach((sec) => observer.observe(sec));
+    return () => observer.disconnect();
+  }, []);
 
   const openCommandPalette = () => {
     setMobileOpen(false);
@@ -29,21 +56,37 @@ export function Navbar() {
       >
         <a
           href="#top"
+          onClick={() => setActiveId("")}
           className="font-display inline-flex items-center gap-1 text-lg font-bold tracking-tight text-[var(--text-primary)]"
         >
           SK<span className="text-[var(--accent)]">.</span>
         </a>
 
         <div className="hidden items-center gap-1 md:flex">
-          {NAV_LINKS.map((link) => (
-            <a
-              key={link.href}
-              href={link.href}
-              className="rounded-lg px-3 py-1.5 text-sm font-medium text-[var(--text-secondary)] transition hover:bg-[var(--surface-pill)] hover:text-[var(--text-primary)]"
-            >
-              {link.label}
-            </a>
-          ))}
+          {NAV_LINKS.map((link) => {
+            const isActive = activeId === link.id;
+            return (
+              <a
+                key={link.href}
+                href={link.href}
+                onClick={() => setActiveId(link.id)}
+                className={`relative rounded-lg px-3 py-1.5 text-sm font-medium transition ${
+                  isActive
+                    ? "text-[var(--text-primary)]"
+                    : "text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
+                }`}
+              >
+                {isActive && (
+                  <motion.span
+                    layoutId="nav-active-pill"
+                    transition={{ type: "spring", stiffness: 360, damping: 30 }}
+                    className="absolute inset-0 -z-10 rounded-lg border border-[var(--border)] bg-[var(--accent-soft)]"
+                  />
+                )}
+                {link.label}
+              </a>
+            );
+          })}
         </div>
 
         <div className="flex items-center gap-2">
@@ -89,8 +132,15 @@ export function Navbar() {
               <a
                 key={link.href}
                 href={link.href}
-                onClick={() => setMobileOpen(false)}
-                className="rounded-xl px-3.5 py-2.5 text-sm font-medium text-[var(--text-primary)] transition hover:bg-[var(--surface-pill)]"
+                onClick={() => {
+                  setActiveId(link.id);
+                  setMobileOpen(false);
+                }}
+                className={`rounded-xl px-3.5 py-2.5 text-sm font-medium transition ${
+                  activeId === link.id
+                    ? "bg-[var(--accent-soft)] text-[var(--text-primary)]"
+                    : "text-[var(--text-primary)] hover:bg-[var(--surface-pill)]"
+                }`}
               >
                 {link.label}
               </a>
