@@ -322,7 +322,7 @@ export function CommandPalette() {
     >
       <div className="flex flex-col">
         {/* Top bar */}
-        <div className="flex items-center justify-between gap-2 border-b border-[var(--border)] px-4 py-3">
+        <div className="flex items-center justify-between gap-2 border-b-2 border-[var(--border-ink)] bg-[var(--butter-soft)] px-4 py-3">
           <div className="flex items-center gap-2">
             <h1 id={titleId} className="sr-only">
               Command Palette and Recruiter AI Assistant
@@ -331,10 +331,10 @@ export function CommandPalette() {
               type="button"
               onClick={() => setTab("commands")}
               aria-pressed={tab === "commands"}
-              className={`inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1 text-xs font-medium transition ${
+              className={`inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1 text-xs font-bold transition ${
                 tab === "commands"
-                  ? "bg-[var(--accent-soft)] text-[var(--accent)]"
-                  : "text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
+                  ? "border-[var(--border-ink)] bg-[var(--butter)] text-[#141210]"
+                  : "border-transparent text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
               }`}
             >
               <Command className="h-3.5 w-3.5" aria-hidden="true" />
@@ -344,10 +344,10 @@ export function CommandPalette() {
               type="button"
               onClick={() => setTab("ai")}
               aria-pressed={tab === "ai"}
-              className={`inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1 text-xs font-medium transition ${
+              className={`inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1 text-xs font-bold transition ${
                 tab === "ai"
-                  ? "bg-[var(--accent-2-soft)] text-[var(--accent-2)]"
-                  : "text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
+                  ? "border-[var(--border-ink)] bg-[var(--accent-2-soft)] text-[var(--accent-2)]"
+                  : "border-transparent text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
               }`}
             >
               <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
@@ -359,7 +359,7 @@ export function CommandPalette() {
             type="button"
             onClick={closePalette}
             aria-label="Close command palette"
-            className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-[var(--border)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
+            className="brutal-btn inline-flex h-8 w-8 items-center justify-center rounded-xl bg-[var(--bg-elevated)] text-[var(--text-primary)]"
           >
             <X className="h-4 w-4" aria-hidden="true" />
           </button>
@@ -527,7 +527,7 @@ export function CommandPalette() {
         </div>
 
         {/* Footer hints */}
-        <div className="flex items-center justify-between border-t border-[var(--border)] px-4 py-2 font-mono-tech text-[10px] text-[var(--text-muted)]">
+        <div className="flex items-center justify-between border-t-2 border-[var(--border-ink)] bg-[var(--bg-subtle)] px-4 py-2 font-mono-tech text-[10px] font-bold text-[var(--text-secondary)]">
           <span>↑↓ Navigate • Enter Run • Esc Close</span>
           <span>⌘K / Ctrl+K</span>
         </div>

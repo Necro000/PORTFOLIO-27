@@ -1,17 +1,23 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, JetBrains_Mono, Space_Grotesk } from "next/font/google";
+import {
+  Instrument_Serif,
+  JetBrains_Mono,
+  Plus_Jakarta_Sans,
+} from "next/font/google";
 import { PROFILE } from "@/data/portfolio";
 import "./globals.css";
 
-const spaceGrotesk = Space_Grotesk({
+const instrumentSerif = Instrument_Serif({
   subsets: ["latin"],
-  variable: "--font-space-grotesk",
+  weight: "400",
+  style: ["normal", "italic"],
+  variable: "--font-instrument-serif",
   display: "swap",
 });
 
-const inter = Inter({
+const plusJakartaSans = Plus_Jakarta_Sans({
   subsets: ["latin"],
-  variable: "--font-inter",
+  variable: "--font-jakarta",
   display: "swap",
 });
 
@@ -47,9 +53,7 @@ export const metadata: Metadata = {
   authors: [{ name: PROFILE.name, url: PROFILE.github }],
   creator: PROFILE.name,
   icons: {
-    icon: [
-      { url: "/favicon.svg", type: "image/svg+xml" },
-    ],
+    icon: [{ url: "/favicon.svg", type: "image/svg+xml" }],
   },
   openGraph: {
     type: "website",
@@ -63,8 +67,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: `${PROFILE.name} — ${PROFILE.role}`,
-    description:
-      "Full-stack web platforms & agentic AI systems built to ship.",
+    description: "Full-stack web platforms & agentic AI systems built to ship.",
   },
   robots: {
     index: true,
@@ -74,8 +77,8 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: dark)", color: "#07090F" },
-    { media: "(prefers-color-scheme: light)", color: "#F8FAFC" },
+    { media: "(prefers-color-scheme: light)", color: "#F6F2E9" },
+    { media: "(prefers-color-scheme: dark)", color: "#13110F" },
   ],
 };
 
@@ -108,13 +111,13 @@ const jsonLd = {
 const themeInitScript = `
 (function() {
   try {
-    var stored = localStorage.getItem('portfolio-theme');
-    var theme = (stored === 'light' || stored === 'dark') ? stored : 'dark';
+    var stored = localStorage.getItem('portfolio-theme-v2');
+    var theme = (stored === 'dark' || stored === 'light') ? stored : 'light';
     document.documentElement.dataset.theme = theme;
     var meta = document.querySelector('meta[name="color-scheme"]');
     if (meta) meta.setAttribute('content', theme);
   } catch (e) {
-    document.documentElement.dataset.theme = 'dark';
+    document.documentElement.dataset.theme = 'light';
   }
 })();
 `;
@@ -127,38 +130,22 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      data-theme="dark"
+      data-theme="light"
       suppressHydrationWarning
-      className={`${spaceGrotesk.variable} ${inter.variable} ${jetbrainsMono.variable}`}
+      className={`${instrumentSerif.variable} ${plusJakartaSans.variable} ${jetbrainsMono.variable}`}
     >
       <head>
-        <meta name="color-scheme" content="dark light" />
+        <meta name="color-scheme" content="light dark" />
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
       </head>
-      <body className="min-h-screen bg-architectural-grid antialiased">
+      <body className="min-h-screen bg-paper-grain antialiased">
         <a href="#main-content" className="skip-link">
           Skip to main content
         </a>
-
-        {/* Lightweight GPU-composited ambient depth */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none fixed inset-0 -z-10 overflow-hidden"
-        >
-          <div
-            className="aurora-a absolute -left-32 -top-36 h-[28rem] w-[28rem] rounded-full blur-[110px]"
-            style={{ background: "var(--aurora-a)" }}
-          />
-          <div
-            className="aurora-b absolute -right-32 top-24 h-[30rem] w-[30rem] rounded-full blur-[120px]"
-            style={{ background: "var(--aurora-b)" }}
-          />
-        </div>
-
         {children}
       </body>
     </html>

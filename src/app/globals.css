@@ -1,66 +1,83 @@
 @import "tailwindcss";
 
 @theme inline {
-  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
-  --font-display: var(--font-space-grotesk), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-instrument-serif), Georgia, "Times New Roman", serif;
+  --font-display: var(--font-instrument-serif), Georgia, "Times New Roman", serif;
   --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, monospace;
 }
 
+/* Ivory Editorial × Warm Neo-Brutalist (Default Light) */
 :root,
-[data-theme="dark"] {
-  color-scheme: dark;
-  --bg: #07090F;
-  --bg-elevated: #0D111C;
-  --bg-subtle: #111626;
-  --surface-glass: rgba(13, 17, 28, 0.78);
-  --surface-pill: rgba(255, 255, 255, 0.045);
-  --border: rgba(255, 255, 255, 0.085);
-  --border-strong: rgba(255, 255, 255, 0.14);
-  --border-hover: rgba(245, 158, 11, 0.42);
-  --text-primary: #F8FAFC;
-  --text-secondary: #94A3B8;
-  --text-muted: #71829A;
-  --accent: #F59E0B;
-  --accent-soft: rgba(245, 158, 11, 0.14);
-  --accent-ink: #07090F;
-  --accent-2: #38BDF8;
-  --accent-2-soft: rgba(56, 189, 248, 0.13);
-  --emerald: #10B981;
-  --emerald-soft: rgba(16, 185, 129, 0.14);
-  --dot-color: rgba(148, 163, 184, 0.11);
-  --spot-color: rgba(245, 158, 11, 0.11);
-  --aurora-a: rgba(245, 158, 11, 0.12);
-  --aurora-b: rgba(56, 189, 248, 0.11);
-  --shadow-card: 0 18px 44px -26px rgba(0, 0, 0, 0.85);
-  --shadow-modal: 0 28px 80px -20px rgba(0, 0, 0, 0.9);
-}
-
 [data-theme="light"] {
   color-scheme: light;
-  --bg: #F8FAFC;
-  --bg-elevated: #FFFFFF;
-  --bg-subtle: #F1F5F9;
-  --surface-glass: rgba(255, 255, 255, 0.88);
-  --surface-pill: rgba(15, 23, 42, 0.045);
-  --border: rgba(15, 23, 42, 0.1);
-  --border-strong: rgba(15, 23, 42, 0.18);
-  --border-hover: rgba(217, 119, 6, 0.48);
-  --text-primary: #0F172A;
-  --text-secondary: #475569;
-  --text-muted: #5B6B82;
-  --accent: #B45309;
-  --accent-soft: rgba(217, 119, 6, 0.11);
-  --accent-ink: #FFFFFF;
-  --accent-2: #0369A1;
-  --accent-2-soft: rgba(2, 132, 199, 0.11);
-  --emerald: #047857;
-  --emerald-soft: rgba(5, 150, 105, 0.11);
-  --dot-color: rgba(15, 23, 42, 0.075);
-  --spot-color: rgba(217, 119, 6, 0.075);
-  --aurora-a: rgba(245, 158, 11, 0.11);
-  --aurora-b: rgba(56, 189, 248, 0.11);
-  --shadow-card: 0 18px 40px -28px rgba(15, 23, 42, 0.22);
-  --shadow-modal: 0 28px 80px -22px rgba(15, 23, 42, 0.34);
+  --bg: #F6F2E9;
+  --bg-elevated: #FFFDF8;
+  --bg-subtle: #EDE7DA;
+  --surface-glass: rgba(255, 253, 248, 0.94);
+  --surface-pill: #F1EBD9;
+  --text-primary: #141210;
+  --text-secondary: #4A453E;
+  --text-muted: #696158;
+  --border: rgba(20, 18, 16, 0.16);
+  --border-ink: #141210;
+  --border-strong: #141210;
+  --border-hover: #E85D2A;
+  --accent: #E85D2A;
+  --accent-ink: #FFFDF8;
+  --accent-soft: #FCE5D6;
+  --accent-2: #1D4ED8;
+  --accent-2-soft: #DCE7FF;
+  --butter: #F7D86A;
+  --butter-soft: #FCF0BE;
+  --emerald: #1F7A52;
+  --emerald-soft: #D7F0E2;
+  --tint-peach: #FBE6D4;
+  --tint-cobalt: #DFEAFF;
+  --tint-butter: #FBF0C0;
+  --tint-sage: #DAF2E4;
+  --tint-lilac: #EFE4FA;
+  --paper-grain: rgba(20, 18, 16, 0.045);
+  --shadow-brutal: 4px 4px 0px #141210;
+  --shadow-brutal-sm: 2.5px 2.5px 0px #141210;
+  --shadow-brutal-lg: 6px 6px 0px #141210;
+  --shadow-brutal-pressed: 1.5px 1.5px 0px #141210;
+}
+
+/* Espresso Ink Noir (Dark Toggle) */
+[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #13110F;
+  --bg-elevated: #1C1916;
+  --bg-subtle: #26221E;
+  --surface-glass: rgba(28, 25, 22, 0.94);
+  --surface-pill: #282420;
+  --text-primary: #F5F0E6;
+  --text-secondary: #C6BCAD;
+  --text-muted: #9E9486;
+  --border: rgba(245, 240, 230, 0.16);
+  --border-ink: #E8DFCE;
+  --border-strong: #E8DFCE;
+  --border-hover: #F06D3B;
+  --accent: #F06D3B;
+  --accent-ink: #141210;
+  --accent-soft: rgba(240, 109, 59, 0.2);
+  --accent-2: #76B2FF;
+  --accent-2-soft: rgba(96, 165, 250, 0.18);
+  --butter: #F7D86A;
+  --butter-soft: rgba(247, 216, 106, 0.2);
+  --emerald: #4ADE80;
+  --emerald-soft: rgba(52, 211, 153, 0.16);
+  --tint-peach: #2D211B;
+  --tint-cobalt: #1C2536;
+  --tint-butter: #2D2717;
+  --tint-sage: #182C23;
+  --tint-lilac: #271F31;
+  --paper-grain: rgba(245, 240, 230, 0.035);
+  --shadow-brutal: 4px 4px 0px #F06D3B;
+  --shadow-brutal-sm: 2.5px 2.5px 0px #F06D3B;
+  --shadow-brutal-lg: 6px 6px 0px #F06D3B;
+  --shadow-brutal-pressed: 1.5px 1.5px 0px #F06D3B;
 }
 
 html {
@@ -78,51 +95,119 @@ body {
   transition: background-color 220ms ease, color 220ms ease;
 }
 
+/* Subtle archival paper dot-grain */
+.bg-paper-grain {
+  background-image: radial-gradient(var(--paper-grain) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+.font-editorial {
+  font-family: var(--font-serif);
+}
+
 .font-display {
-  font-family: var(--font-display);
-  letter-spacing: -0.035em;
+  font-family: var(--font-serif);
+  letter-spacing: -0.02em;
 }
 
 .font-mono-tech {
   font-family: var(--font-mono);
 }
 
-/* Architectural dot-grid backdrop */
-.bg-architectural-grid {
-  background-image: radial-gradient(var(--dot-color) 1px, transparent 1px);
-  background-size: 28px 28px;
+/* Neo-Brutalist Tactile Card Surface */
+.brutal-card {
+  position: relative;
+  background-color: var(--bg-elevated);
+  border: 2px solid var(--border-ink);
+  box-shadow: var(--shadow-brutal);
+  transition: transform 160ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 160ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 220ms ease,
+    border-color 220ms ease;
 }
 
-/* GPU-composited ambient aurora blobs */
-@keyframes aurora-drift-a {
-  0%, 100% {
-    transform: translate3d(0, 0, 0) scale(1);
-    opacity: 0.72;
-  }
-  50% {
-    transform: translate3d(4vw, 3vh, 0) scale(1.06);
-    opacity: 0.9;
+.brutal-card-lg {
+  box-shadow: var(--shadow-brutal-lg);
+}
+
+.brutal-card-sm {
+  box-shadow: var(--shadow-brutal-sm);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .brutal-card-interactive:hover {
+    transform: translate(2px, 2px);
+    box-shadow: var(--shadow-brutal-pressed);
   }
 }
 
-@keyframes aurora-drift-b {
-  0%, 100% {
-    transform: translate3d(0, 0, 0) scale(1);
-    opacity: 0.68;
+/* Tactile Neo-Brutalist Button */
+.brutal-btn {
+  border: 2px solid var(--border-ink);
+  box-shadow: var(--shadow-brutal-sm);
+  transition: transform 130ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 130ms ease,
+    background-color 160ms ease,
+    color 160ms ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .brutal-btn:hover {
+    transform: translate(1.5px, 1.5px);
+    box-shadow: 1px 1px 0px var(--border-ink);
   }
-  50% {
-    transform: translate3d(-4vw, 4vh, 0) scale(1.08);
-    opacity: 0.88;
+  [data-theme="dark"] .brutal-btn:hover {
+    box-shadow: 1px 1px 0px var(--accent);
   }
+}
+
+.brutal-btn:active {
+  transform: translate(2.5px, 2.5px);
+  box-shadow: none;
+}
+
+/* Editorial Hover-Reveal Index Row */
+.editorial-row {
+  transition: padding-left 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 160ms ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .editorial-row:hover {
+    padding-left: 1rem;
+    background-color: var(--bg-subtle);
+  }
+}
+
+/* Continuous Editorial Marquee Ticker */
+@keyframes marquee-scroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .aurora-a {
-    animation: aurora-drift-a 16s ease-in-out infinite;
+  .marquee-track {
+    animation: marquee-scroll 28s linear infinite;
   }
-  .aurora-b {
-    animation: aurora-drift-b 20s ease-in-out infinite;
+  .marquee-wrap:hover .marquee-track {
+    animation-play-state: paused;
   }
+}
+
+/* View Transition theme cross-fade */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 260ms;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -136,53 +221,13 @@ body {
   }
 }
 
-/* View Transition theme cross-fade */
-::view-transition-old(root),
-::view-transition-new(root) {
-  animation-duration: 280ms;
-  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-/* Mouse-tracking Bento Spotlight Card */
-.spotlight-card {
-  position: relative;
-  background-color: var(--bg-elevated);
-  border: 1px solid var(--border);
-  box-shadow: var(--shadow-card);
-  transition: border-color 220ms ease, transform 220ms ease, background-color 220ms ease;
-}
-
-.spotlight-card::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  pointer-events: none;
-  opacity: 0;
-  transition: opacity 260ms ease;
-  background: radial-gradient(
-    420px circle at var(--spot-x, 50%) var(--spot-y, 50%),
-    var(--spot-color),
-    transparent 65%
-  );
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .spotlight-card:hover {
-    border-color: var(--border-hover);
-  }
-  .spotlight-card:hover::before {
-    opacity: 1;
-  }
-}
-
 /* Native Scroll Progress Hairline (Modern Web Guidance) */
 #scroll-progress-bar {
   position: fixed;
   top: 0;
   left: 0;
   z-index: 60;
-  height: 2px;
+  height: 3px;
   width: 100%;
   transform-origin: 0 50%;
   transform: scaleX(0);
@@ -208,15 +253,49 @@ body {
   }
 }
 
+/* Native CSS Scroll-Driven View Reveals (compositor-only, opacity stays 1) */
+@media (prefers-reduced-motion: no-preference) {
+  @supports ((animation-timeline: view()) and (animation-range: entry)) {
+    @keyframes card-scroll-glide {
+      from {
+        transform: translate3d(0, 18px, 0) scale(0.988);
+      }
+      to {
+        transform: translate3d(0, 0, 0) scale(1);
+      }
+    }
+
+    .scroll-reveal {
+      animation: card-scroll-glide auto linear both;
+      animation-timeline: view(block);
+      animation-range: entry 0% entry 24%;
+    }
+  }
+}
+
+/* Animated SVG flow arrows in System Architecture Modal */
+@keyframes arch-flow-dash {
+  to {
+    stroke-dashoffset: -16;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .arch-flow-line {
+    stroke-dasharray: 4 4;
+    animation: arch-flow-dash 1.2s linear infinite;
+  }
+}
+
 /* Native <dialog> Modal Layer (Modern Web Guidance) */
 dialog.portfolio-dialog {
   margin: auto;
   padding: 0;
-  border: 1px solid var(--border-strong);
+  border: 2px solid var(--border-ink);
   border-radius: 1.25rem;
   background: var(--bg-elevated);
   color: var(--text-primary);
-  box-shadow: var(--shadow-modal);
+  box-shadow: var(--shadow-brutal-lg);
   max-height: min(90dvh, 860px);
   overflow: auto;
 }
@@ -228,16 +307,16 @@ dialog.portfolio-dialog:modal {
 dialog.portfolio-dialog::backdrop {
   overflow: hidden;
   overscroll-behavior: contain;
-  background: rgba(4, 6, 12, 0.72);
-  backdrop-filter: blur(8px);
+  background: rgba(20, 18, 16, 0.56);
+  backdrop-filter: blur(6px);
 }
 
-[data-theme="light"] dialog.portfolio-dialog::backdrop {
-  background: rgba(15, 23, 42, 0.44);
+[data-theme="dark"] dialog.portfolio-dialog::backdrop {
+  background: rgba(0, 0, 0, 0.72);
 }
 
 dialog.portfolio-dialog[open] {
-  animation: dialog-in 200ms cubic-bezier(0.16, 1, 0.3, 1);
+  animation: dialog-in 190ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 @keyframes dialog-in {
@@ -286,76 +365,8 @@ dialog.portfolio-dialog[open] {
 
 /* Accessible focus rings */
 :focus-visible {
-  outline: 2px solid var(--accent);
+  outline: 2.5px solid var(--accent);
   outline-offset: 2px;
-}
-
-/* Native CSS Scroll-Driven View Reveals (compositor-only, opacity stays 1) */
-@media (prefers-reduced-motion: no-preference) {
-  @supports ((animation-timeline: view()) and (animation-range: entry)) {
-    @keyframes card-scroll-glide {
-      from {
-        transform: translate3d(0, 18px, 0) scale(0.985);
-      }
-      to {
-        transform: translate3d(0, 0, 0) scale(1);
-      }
-    }
-
-    .scroll-reveal {
-      animation: card-scroll-glide auto linear both;
-      animation-timeline: view(block);
-      animation-range: entry 0% entry 26%;
-    }
-  }
-}
-
-/* Animated Border-Beam Shimmer for Hero Engineering Bento Card */
-@property --beam-angle {
-  syntax: "<angle>";
-  inherits: false;
-  initial-value: 0deg;
-}
-
-@keyframes beam-spin {
-  to {
-    --beam-angle: 360deg;
-  }
-}
-
-.hero-beam-wrap {
-  position: relative;
-  border-radius: 1.0625rem;
-  padding: 1px;
-  background: var(--border);
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .hero-beam-wrap {
-    background: conic-gradient(
-      from var(--beam-angle),
-      var(--border) 0deg,
-      var(--border) 250deg,
-      var(--accent) 300deg,
-      var(--accent-2) 335deg,
-      var(--border) 360deg
-    );
-    animation: beam-spin 8s linear infinite;
-  }
-}
-
-/* Animated SVG flow arrows in System Architecture Modal */
-@keyframes arch-flow-dash {
-  to {
-    stroke-dashoffset: -16;
-  }
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .arch-flow-line {
-    stroke-dasharray: 4 4;
-    animation: arch-flow-dash 1.2s linear infinite;
-  }
 }
 
 /* Skip link */
@@ -365,10 +376,10 @@ dialog.portfolio-dialog[open] {
   top: 0;
   z-index: 100;
   padding: 0.75rem 1.25rem;
-  border-radius: 0 0 0.75rem 0;
-  background: var(--accent);
-  color: var(--accent-ink);
-  font-weight: 600;
+  border: 2px solid #141210;
+  background: var(--butter);
+  color: #141210;
+  font-weight: 700;
 }
 
 .skip-link:focus {

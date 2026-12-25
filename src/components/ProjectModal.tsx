@@ -147,10 +147,10 @@ function PhishingSimulator() {
       <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[var(--border)] bg-[var(--bg-elevated)] px-3.5 py-2.5 font-mono-tech text-xs">
         <span className="break-all text-[var(--text-primary)]">{active.input}</span>
         <span
-          className={`inline-flex shrink-0 items-center gap-1 rounded-full px-2.5 py-0.5 text-[10px] font-bold ${
+          className={`inline-flex shrink-0 items-center gap-1 rounded-full border border-[var(--border-ink)] px-2.5 py-0.5 text-[10px] font-bold ${
             active.verdict === "SAFE"
               ? "bg-[var(--emerald-soft)] text-[var(--emerald)]"
-              : "bg-red-500/15 text-red-400"
+              : "bg-[#FEE2E2] text-[#991B1B]"
           }`}
         >
           {active.verdict === "SAFE" ? (
@@ -229,9 +229,9 @@ function RagSimulator() {
             &ldquo;{active.query}&rdquo;
           </span>
           <span
-            className={`font-mono-tech rounded-full px-2 py-0.5 text-[10px] font-bold ${
+            className={`font-mono-tech rounded-full border border-[var(--border-ink)] px-2 py-0.5 text-[10px] font-bold ${
               active.status === "REFUSED"
-                ? "bg-red-500/15 text-red-400"
+                ? "bg-[#FEE2E2] text-[#991B1B]"
                 : "bg-[var(--emerald-soft)] text-[var(--emerald)]"
             }`}
           >
@@ -328,19 +328,19 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
       {project && (
         <div className="flex flex-col">
           {/* Header */}
-          <div className="sticky top-0 z-10 flex items-start justify-between gap-4 border-b border-[var(--border)] bg-[var(--bg-elevated)]/95 px-5 py-4 backdrop-blur sm:px-7">
+          <div className="sticky top-0 z-10 flex items-start justify-between gap-4 border-b-2 border-[var(--border-ink)] bg-[var(--butter-soft)] px-5 py-4 sm:px-7">
             <div className="space-y-1.5">
               <div className="flex flex-wrap items-center gap-2">
-                <span className="font-mono-tech rounded-full border border-[var(--border)] bg-[var(--surface-pill)] px-2.5 py-0.5 text-[11px] font-medium text-[var(--text-secondary)]">
+                <span className="font-mono-tech rounded-full border border-[var(--border-ink)] bg-[var(--bg-elevated)] px-2.5 py-0.5 text-[11px] font-bold text-[var(--text-primary)]">
                   {project.category}
                 </span>
-                <span className="font-mono-tech rounded-full bg-[var(--accent-soft)] px-2.5 py-0.5 text-[11px] font-semibold text-[var(--accent)]">
+                <span className="font-mono-tech rounded-full border border-[var(--border-ink)] bg-[var(--butter)] px-2.5 py-0.5 text-[11px] font-bold text-[#141210]">
                   {project.badge}
                 </span>
               </div>
               <h1
                 id={titleId}
-                className="font-display text-2xl font-bold text-[var(--text-primary)] sm:text-3xl"
+                className="font-editorial text-3xl font-normal leading-tight text-[var(--text-primary)] sm:text-4xl"
               >
                 {project.title}
               </h1>
@@ -351,7 +351,7 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
               onClick={() => dialogRef.current?.close()}
               aria-label="Close architecture modal"
               autoFocus
-              className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-[var(--border)] bg-[var(--surface-pill)] text-[var(--text-secondary)] transition hover:border-[var(--border-hover)] hover:text-[var(--text-primary)]"
+              className="brutal-btn inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[var(--bg-elevated)] text-[var(--text-primary)]"
             >
               <X className="h-4 w-4" aria-hidden="true" />
             </button>
@@ -389,12 +389,12 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
               {project.metrics.map((metric) => (
                 <div
                   key={metric.label}
-                  className="rounded-xl border border-[var(--border)] bg-[var(--bg-subtle)] p-3"
+                  className="rounded-xl border-2 border-[var(--border-ink)] bg-[var(--bg-subtle)] p-3"
                 >
                   <p className="font-mono-tech text-sm font-bold text-[var(--accent)]">
                     {metric.value}
                   </p>
-                  <p className="mt-0.5 text-[11px] uppercase tracking-wide text-[var(--text-muted)]">
+                  <p className="mt-0.5 text-[11px] font-semibold uppercase tracking-wide text-[var(--text-muted)]">
                     {metric.label}
                   </p>
                 </div>
@@ -526,13 +526,13 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
             </div>
 
             {/* Footer Action Links */}
-            <div className="flex flex-wrap items-center gap-3 border-t border-[var(--border)] pt-5">
+            <div className="flex flex-wrap items-center gap-3 border-t-2 border-[var(--border-ink)] pt-5">
               {project.liveUrl && (
                 <a
                   href={project.liveUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex h-10 items-center gap-2 rounded-xl bg-[var(--accent)] px-4 text-sm font-semibold text-[var(--accent-ink)] transition hover:brightness-105"
+                  className="brutal-btn inline-flex h-10 items-center gap-2 rounded-xl bg-[var(--accent)] px-4 text-sm font-bold text-[var(--accent-ink)]"
                 >
                   <ExternalLink className="h-4 w-4" aria-hidden="true" />
                   Live Demo
@@ -543,7 +543,7 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
                   href={project.githubUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex h-10 items-center gap-2 rounded-xl border border-[var(--border-strong)] bg-[var(--surface-pill)] px-4 text-sm font-medium text-[var(--text-primary)] transition hover:border-[var(--border-hover)]"
+                  className="brutal-btn inline-flex h-10 items-center gap-2 rounded-xl bg-[var(--bg-elevated)] px-4 text-sm font-bold text-[var(--text-primary)]"
                 >
                   <Github className="h-4 w-4" aria-hidden="true" />
                   View Source
@@ -552,7 +552,7 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
               <button
                 type="button"
                 onClick={() => dialogRef.current?.close()}
-                className="ml-auto inline-flex h-10 items-center rounded-xl border border-[var(--border)] px-4 text-sm font-medium text-[var(--text-secondary)] transition hover:text-[var(--text-primary)]"
+                className="brutal-btn ml-auto inline-flex h-10 items-center rounded-xl bg-[var(--bg-subtle)] px-4 text-sm font-bold text-[var(--text-primary)]"
               >
                 Close
               </button>

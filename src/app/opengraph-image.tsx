@@ -13,118 +13,119 @@ export default function OpenGraphImage() {
           width: "100%",
           height: "100%",
           display: "flex",
-          flexDirection: "column",
-          justifyContent: "space-between",
-          backgroundColor: "#07090F",
-          backgroundImage:
-            "radial-gradient(circle at 12% 18%, rgba(245,158,11,0.18), transparent 42%), radial-gradient(circle at 88% 82%, rgba(56,189,248,0.16), transparent 44%)",
-          padding: "64px 72px",
-          color: "#F8FAFC",
-          fontFamily: "sans-serif",
-          border: "1px solid rgba(255,255,255,0.08)",
+          backgroundColor: "#F6F2E9",
+          padding: "42px",
+          fontFamily: "serif",
+          color: "#141210",
         }}
       >
         <div
           style={{
+            width: "100%",
+            height: "100%",
             display: "flex",
-            alignItems: "center",
+            flexDirection: "column",
             justifyContent: "space-between",
+            backgroundColor: "#FFFDF8",
+            border: "4px solid #141210",
+            boxShadow: "12px 12px 0px #141210",
+            padding: "52px 60px",
           }}
         >
           <div
             style={{
               display: "flex",
               alignItems: "center",
-              gap: "14px",
-              fontSize: "34px",
-              fontWeight: 800,
-              letterSpacing: "-0.04em",
+              justifyContent: "space-between",
             }}
           >
-            <span>SK</span>
-            <span
+            <div
               style={{
-                width: "10px",
-                height: "10px",
-                borderRadius: "9999px",
-                backgroundColor: "#F59E0B",
+                display: "flex",
+                alignItems: "center",
+                gap: "8px",
+                padding: "10px 20px",
+                backgroundColor: "#F7D86A",
+                border: "3px solid #141210",
+                fontSize: "28px",
+                fontWeight: 700,
+                fontStyle: "italic",
+              }}
+            >
+              SK.
+            </div>
+            <div
+              style={{
+                display: "flex",
+                padding: "10px 20px",
+                backgroundColor: "#DAF2E4",
+                border: "3px solid #141210",
+                color: "#1F7A52",
+                fontSize: "18px",
+                fontWeight: 700,
+                fontFamily: "sans-serif",
+              }}
+            >
+              OPEN TO WORK • IMMEDIATE JOINER
+            </div>
+          </div>
+
+          <div style={{ display: "flex", flexDirection: "column", gap: "14px" }}>
+            <div
+              style={{
+                fontSize: "88px",
+                fontWeight: 700,
+                lineHeight: 0.98,
                 display: "flex",
               }}
-            />
+            >
+              Sohit Kumar
+            </div>
+            <div
+              style={{
+                fontSize: "34px",
+                fontWeight: 700,
+                fontStyle: "italic",
+                color: "#E85D2A",
+                display: "flex",
+              }}
+            >
+              Full-Stack Developer • Agentic AI &amp; Web
+            </div>
+            <div
+              style={{
+                fontSize: "22px",
+                color: "#4A453E",
+                fontFamily: "sans-serif",
+                display: "flex",
+              }}
+            >
+              Next.js 15, TypeScript, PostgreSQL, LangGraph, RAG &amp; MCP Systems.
+            </div>
           </div>
-          <div
-            style={{
-              display: "flex",
-              alignItems: "center",
-              gap: "10px",
-              padding: "10px 18px",
-              borderRadius: "9999px",
-              backgroundColor: "rgba(16,185,129,0.14)",
-              border: "1px solid rgba(16,185,129,0.35)",
-              color: "#34D399",
-              fontSize: "18px",
-              fontWeight: 600,
-            }}
-          >
-            OPEN TO WORK • IMMEDIATE JOINER
-          </div>
-        </div>
 
-        <div style={{ display: "flex", flexDirection: "column", gap: "18px" }}>
-          <div
-            style={{
-              fontSize: "76px",
-              fontWeight: 800,
-              letterSpacing: "-0.04em",
-              lineHeight: 1.05,
-              display: "flex",
-            }}
-          >
-            Sohit Kumar
-          </div>
-          <div
-            style={{
-              fontSize: "32px",
-              fontWeight: 600,
-              color: "#F59E0B",
-              display: "flex",
-            }}
-          >
-            Full-Stack Developer • AI & Web
-          </div>
-          <div
-            style={{
-              fontSize: "22px",
-              color: "#94A3B8",
-              maxWidth: "880px",
-              lineHeight: 1.45,
-              display: "flex",
-            }}
-          >
-            Shipping Next.js, TypeScript, Node.js, PostgreSQL platforms and LangGraph / RAG / MCP agentic AI workflows.
-          </div>
-        </div>
-
-        <div style={{ display: "flex", gap: "16px" }}>
-          {["IIT Roorkee • Agentic AI", "8.67 MCA CGPA", "9+ Shipped Apps"].map(
-            (label) => (
+          <div style={{ display: "flex", gap: "16px", fontFamily: "sans-serif" }}>
+            {[
+              { label: "IIT Roorkee • Agentic AI", bg: "#DFEAFF" },
+              { label: "8.67 MCA CGPA", bg: "#FBF0C0" },
+              { label: "9+ Shipped Apps", bg: "#FBE6D4" },
+            ].map((pill) => (
               <div
-                key={label}
+                key={pill.label}
                 style={{
                   display: "flex",
-                  padding: "12px 20px",
-                  borderRadius: "12px",
-                  backgroundColor: "rgba(13,17,28,0.9)",
-                  border: "1px solid rgba(255,255,255,0.12)",
-                  color: "#E2E8F0",
+                  padding: "12px 22px",
+                  backgroundColor: pill.bg,
+                  border: "3px solid #141210",
+                  boxShadow: "4px 4px 0px #141210",
                   fontSize: "19px",
-                  fontWeight: 600,
+                  fontWeight: 700,
                 }}
               >
-                {label}
+                {pill.label}
               </div>
-            )
-          )}
+            ))}
+          </div>
         </div>
       </div>
     ),

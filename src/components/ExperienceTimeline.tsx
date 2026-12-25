@@ -14,62 +14,63 @@ export function ExperienceTimeline() {
       aria-labelledby="experience-heading"
       className="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-20"
     >
-      <div className="mb-8 space-y-2">
-        <p className="font-mono-tech text-xs font-semibold uppercase tracking-widest text-[var(--accent)]">
+      <div className="mb-8 space-y-1.5 border-b-2 border-[var(--border-ink)] pb-6">
+        <p className="font-mono-tech text-xs font-bold uppercase tracking-[0.18em] text-[var(--accent)]">
           03 / Background
         </p>
         <h2
           id="experience-heading"
-          className="font-display text-3xl font-bold text-[var(--text-primary)] sm:text-4xl"
+          className="font-editorial text-4xl font-normal leading-none text-[var(--text-primary)] sm:text-5xl"
         >
-          Experience, Education &amp; Credentials
+          Experience &amp; <em className="italic">Credentials</em>
         </h2>
       </div>
 
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
-        {/* Vertical timeline spine */}
-        <div className="relative space-y-5 pl-7 lg:col-span-8">
+        {/* Vertical editorial ink spine */}
+        <div className="relative space-y-5 pl-8 lg:col-span-8">
           <div
             aria-hidden="true"
-            className="absolute bottom-2 left-2.5 top-2 w-px bg-[var(--border-strong)]"
+            className="absolute bottom-2 left-2.5 top-2 w-0.5 bg-[var(--border-ink)]"
           />
 
           {TIMELINE_ITEMS.map((item) => {
             const isWork =
               item.type === "experience" || item.type === "freelance";
-            const nodeColor = isWork ? "var(--accent)" : "var(--accent-2)";
-            const badgeStyle = isWork
-              ? "bg-[var(--accent-soft)] text-[var(--accent)]"
-              : "bg-[var(--accent-2-soft)] text-[var(--accent-2)]";
 
             return (
               <div key={item.id} className="relative">
                 <span
                   aria-hidden="true"
-                  className="absolute -left-[23px] top-5 h-3 w-3 rounded-full border-2 border-[var(--bg)]"
+                  className="absolute -left-[27px] top-6 h-3.5 w-3.5 rotate-45 border-2 border-[var(--border-ink)]"
                   style={{
-                    backgroundColor: nodeColor,
-                    boxShadow: `0 0 0 4px ${isWork ? "var(--accent-soft)" : "var(--accent-2-soft)"}`,
+                    backgroundColor: isWork
+                      ? "var(--accent)"
+                      : "var(--butter)",
                   }}
                 />
 
-                <SpotlightCard className="p-5">
+                <SpotlightCard interactive size="sm" className="p-5">
                   <div className="flex flex-wrap items-start justify-between gap-2">
                     <div className="space-y-1">
-                      <h3 className="font-display text-lg font-bold text-[var(--text-primary)]">
+                      <h3 className="font-editorial text-2xl font-normal leading-tight text-[var(--text-primary)]">
                         {item.title}
                       </h3>
-                      <p className="text-sm font-medium text-[var(--text-secondary)]">
+                      <p className="text-sm font-semibold text-[var(--text-secondary)]">
                         {item.organization}
                       </p>
                     </div>
-                    <div className="flex flex-col items-start gap-1 sm:items-end">
-                      <span className="font-mono-tech text-[11px] text-[var(--text-muted)]">
+                    <div className="flex flex-col items-start gap-1.5 sm:items-end">
+                      <span className="font-mono-tech text-[11px] font-semibold text-[var(--text-muted)]">
                         {item.period}
                       </span>
                       {item.badge && (
                         <span
-                          className={`font-mono-tech rounded-full px-2.5 py-0.5 text-[10px] font-semibold ${badgeStyle}`}
+                          className={`font-mono-tech rounded-full border border-[var(--border-ink)] px-2.5 py-0.5 text-[10px] font-bold ${
+                            isWork
+                              ? "bg-[var(--accent-soft)] text-[var(--text-primary)]"
+                              : "bg-[var(--accent-2-soft)] text-[var(--text-primary)]"
+                          }`}
                         >
                           {item.badge}
                         </span>
@@ -80,7 +81,7 @@ export function ExperienceTimeline() {
                   <ul className="mt-3 space-y-1.5 text-sm leading-relaxed text-[var(--text-secondary)]">
                     {item.details.map((d) => (
                       <li key={d} className="flex gap-2">
-                        <span className="mt-2 h-1 w-1 shrink-0 rounded-full bg-[var(--text-muted)]" />
+                        <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--accent)]" />
                         <span>{d}</span>
                       </li>
                     ))}
@@ -91,22 +92,22 @@ export function ExperienceTimeline() {
           })}
         </div>
 
-        {/* Companion credentials bento */}
-        <div className="flex flex-col gap-4 lg:col-span-4">
-          <SpotlightCard className="space-y-3 p-5">
+        {/* Companion color-blocked credentials bento */}
+        <div className="flex flex-col gap-5 lg:col-span-4">
+          <SpotlightCard tint="butter" size="sm" className="space-y-3 p-5">
             <div className="flex items-center gap-2">
-              <Sparkles className="h-4 w-4 text-[var(--accent)]" aria-hidden="true" />
-              <h3 className="font-display text-base font-bold text-[var(--text-primary)]">
+              <Sparkles className="h-4 w-4 text-[var(--text-primary)]" aria-hidden="true" />
+              <h3 className="font-editorial text-2xl text-[var(--text-primary)]">
                 Trainings &amp; Workshops
               </h3>
             </div>
-            <div className="space-y-3">
+            <div className="space-y-2.5">
               {TRAININGS.map((t) => (
                 <div
                   key={t.title}
-                  className="rounded-xl border border-[var(--border)] bg-[var(--bg-subtle)] p-3"
+                  className="rounded-xl border border-[var(--border-ink)] bg-[var(--bg-elevated)] p-3"
                 >
-                  <p className="text-xs font-semibold text-[var(--text-primary)]">
+                  <p className="text-xs font-bold text-[var(--text-primary)]">
                     {t.title}
                   </p>
                   <p className="mt-0.5 text-[11px] text-[var(--text-secondary)]">
@@ -120,10 +121,10 @@ export function ExperienceTimeline() {
             </div>
           </SpotlightCard>
 
-          <SpotlightCard className="space-y-3 p-5">
+          <SpotlightCard tint="peach" size="sm" className="space-y-3 p-5">
             <div className="flex items-center gap-2">
-              <Award className="h-4 w-4 text-[var(--accent-2)]" aria-hidden="true" />
-              <h3 className="font-display text-base font-bold text-[var(--text-primary)]">
+              <Award className="h-4 w-4 text-[var(--text-primary)]" aria-hidden="true" />
+              <h3 className="font-editorial text-2xl text-[var(--text-primary)]">
                 Achievements
               </h3>
             </div>
@@ -131,12 +132,12 @@ export function ExperienceTimeline() {
               {ACHIEVEMENTS.map((a) => (
                 <div
                   key={a.event}
-                  className="rounded-xl border border-[var(--border)] bg-[var(--bg-subtle)] p-3"
+                  className="rounded-xl border border-[var(--border-ink)] bg-[var(--bg-elevated)] p-3"
                 >
                   <p className="font-mono-tech text-xs font-bold text-[var(--accent)]">
                     {a.rank}
                   </p>
-                  <p className="mt-0.5 text-xs font-medium text-[var(--text-primary)]">
+                  <p className="mt-0.5 text-xs font-bold text-[var(--text-primary)]">
                     {a.event}
                   </p>
                   <p className="text-[11px] text-[var(--text-muted)]">{a.org}</p>
@@ -145,10 +146,10 @@ export function ExperienceTimeline() {
             </div>
           </SpotlightCard>
 
-          <SpotlightCard className="space-y-3 p-5">
+          <SpotlightCard tint="sage" size="sm" className="space-y-3 p-5">
             <div className="flex items-center gap-2">
-              <Languages className="h-4 w-4 text-[var(--emerald)]" aria-hidden="true" />
-              <h3 className="font-display text-base font-bold text-[var(--text-primary)]">
+              <Languages className="h-4 w-4 text-[var(--text-primary)]" aria-hidden="true" />
+              <h3 className="font-editorial text-2xl text-[var(--text-primary)]">
                 Languages
               </h3>
             </div>
@@ -156,16 +157,16 @@ export function ExperienceTimeline() {
               {SPOKEN_LANGUAGES.map((lang) => (
                 <span
                   key={lang.name}
-                  className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--border)] bg-[var(--bg-subtle)] px-2.5 py-1 text-xs"
+                  className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--border-ink)] bg-[var(--bg-elevated)] px-2.5 py-1 text-xs"
                 >
-                  <span className="font-semibold text-[var(--text-primary)]">
+                  <span className="font-bold text-[var(--text-primary)]">
                     {lang.name}
                   </span>
                   <span className="text-[var(--text-muted)]">• {lang.level}</span>
                 </span>
               ))}
             </div>
-            <p className="inline-flex items-center gap-1.5 pt-1 text-[11px] text-[var(--text-muted)]">
+            <p className="inline-flex items-center gap-1.5 pt-1 text-[11px] font-medium text-[var(--text-secondary)]">
               <GraduationCap className="h-3.5 w-3.5" aria-hidden="true" />
               Verified academic &amp; credential record
             </p>

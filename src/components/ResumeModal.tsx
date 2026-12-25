@@ -69,12 +69,12 @@ export function ResumeModal({ open, onClose }: ResumeModalProps) {
     >
       {open && (
         <div className="flex h-[min(86dvh,800px)] flex-col">
-          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--border)] bg-[var(--bg-elevated)] px-5 py-3.5">
+          <div className="flex flex-wrap items-center justify-between gap-3 border-b-2 border-[var(--border-ink)] bg-[var(--butter-soft)] px-5 py-3.5">
             <div className="flex items-center gap-2.5">
               <FileText className="h-4 w-4 text-[var(--accent)]" aria-hidden="true" />
               <h1
                 id={titleId}
-                className="font-display text-base font-bold text-[var(--text-primary)] sm:text-lg"
+                className="font-editorial text-xl font-normal text-[var(--text-primary)] sm:text-2xl"
               >
                 Sohit Kumar — ATS Resume
               </h1>
@@ -85,7 +85,7 @@ export function ResumeModal({ open, onClose }: ResumeModalProps) {
                 href={PROFILE.resumeUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-[var(--border-strong)] bg-[var(--surface-pill)] px-3 text-xs font-medium text-[var(--text-primary)] transition hover:border-[var(--border-hover)]"
+                className="brutal-btn inline-flex h-8 items-center gap-1.5 rounded-lg bg-[var(--bg-elevated)] px-3 text-xs font-bold text-[var(--text-primary)]"
               >
                 <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
                 <span className="hidden sm:inline">New Tab</span>
@@ -93,7 +93,7 @@ export function ResumeModal({ open, onClose }: ResumeModalProps) {
               <a
                 href={PROFILE.resumeUrl}
                 download="Sohit_Kumar_Resume_ATS.pdf"
-                className="inline-flex h-8 items-center gap-1.5 rounded-lg bg-[var(--accent)] px-3 text-xs font-semibold text-[var(--accent-ink)] transition hover:brightness-105"
+                className="brutal-btn inline-flex h-8 items-center gap-1.5 rounded-lg bg-[var(--accent)] px-3 text-xs font-bold text-[var(--accent-ink)]"
               >
                 <Download className="h-3.5 w-3.5" aria-hidden="true" />
                 <span>Download</span>
@@ -103,7 +103,7 @@ export function ResumeModal({ open, onClose }: ResumeModalProps) {
                 autoFocus
                 onClick={() => dialogRef.current?.close()}
                 aria-label="Close resume preview"
-                className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-[var(--border)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
+                className="brutal-btn inline-flex h-8 w-8 items-center justify-center rounded-xl bg-[var(--bg-elevated)] text-[var(--text-primary)]"
               >
                 <X className="h-4 w-4" aria-hidden="true" />
               </button>

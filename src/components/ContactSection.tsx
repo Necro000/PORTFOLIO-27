@@ -51,7 +51,6 @@ export function ContactSection() {
     setSubmitting(true);
 
     try {
-      // 1. Try server-side multi-channel route (Resend + Telegram + ntfy)
       const apiRes = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -82,11 +81,13 @@ export function ContactSection() {
         return;
       }
 
-      // 2. Fallback: Web3Forms (client key)
       if (web3FormsKey) {
         const res = await fetch("https://api.web3forms.com/submit", {
           method: "POST",
-          headers: { "Content-Type": "application/json", Accept: "application/json" },
+          headers: {
+            "Content-Type": "application/json",
+            Accept: "application/json",
+          },
           body: JSON.stringify({
             access_key: web3FormsKey,
             name,
@@ -106,7 +107,6 @@ export function ContactSection() {
         }
       }
 
-      // 3. Fallback: Formspree
       if (formspreeId) {
         const res = await fetch(`https://formspree.io/f/${formspreeId}`, {
           method: "POST",
@@ -126,7 +126,6 @@ export function ContactSection() {
         }
       }
 
-      // 4. Default zero-config mailto fallback
       const subject = encodeURIComponent(
         `Portfolio Inquiry from ${name.trim() || "Recruiter"}`
       );
@@ -152,21 +151,22 @@ export function ContactSection() {
     <section
       id="contact"
       aria-labelledby="contact-heading"
-      className="mx-auto max-w-6xl px-4 pb-12 pt-16 sm:px-6 sm:pt-20"
+      className="mx-auto max-w-6xl px-4 pb-14 pt-16 sm:px-6 sm:pt-20"
     >
-      <SpotlightCard className="p-6 sm:p-8">
+      <SpotlightCard size="lg" tint="peach" className="p-6 sm:p-9">
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
-          {/* Left CTA & socials */}
+          {/* Left editorial CTA & socials */}
           <div className="flex flex-col justify-between gap-6 lg:col-span-5">
             <div className="space-y-3">
-              <p className="font-mono-tech text-xs font-semibold uppercase tracking-widest text-[var(--accent)]">
+              <p className="font-mono-tech text-xs font-bold uppercase tracking-[0.18em] text-[var(--accent)]">
                 05 / Contact
               </p>
               <h2
                 id="contact-heading"
-                className="font-display text-3xl font-bold text-[var(--text-primary)] sm:text-4xl"
+                className="font-editorial text-4xl font-normal leading-[0.98] text-[var(--text-primary)] sm:text-5xl"
               >
-                Let&apos;s Build Together
+                Let&apos;s Build{" "}
+                <em className="italic text-[var(--accent)]">Together</em>
               </h2>
               <p className="text-sm leading-relaxed text-[var(--text-secondary)]">
                 Available immediately for Full-Stack Developer, Software Engineer,
@@ -178,35 +178,35 @@ export function ContactSection() {
               <button
                 type="button"
                 onClick={copyEmail}
-                className="flex w-full items-center justify-between gap-3 rounded-xl border border-[var(--border-strong)] bg-[var(--bg-subtle)] px-4 py-3 text-left transition hover:border-[var(--border-hover)]"
+                className="brutal-btn flex w-full items-center justify-between gap-3 rounded-xl bg-[var(--butter)] px-4 py-3 text-left text-[#141210]"
               >
-                <span className="inline-flex min-w-0 items-center gap-2.5 text-sm font-medium text-[var(--text-primary)]">
-                  <Mail className="h-4 w-4 shrink-0 text-[var(--accent)]" aria-hidden="true" />
+                <span className="inline-flex min-w-0 items-center gap-2.5 text-sm font-bold">
+                  <Mail className="h-4 w-4 shrink-0" aria-hidden="true" />
                   <span className="font-mono-tech truncate text-xs sm:text-sm">
                     {PROFILE.email}
                   </span>
                 </span>
-                <span className="inline-flex shrink-0 items-center gap-1 font-mono-tech text-[11px] font-semibold text-[var(--emerald)]">
+                <span className="inline-flex shrink-0 items-center gap-1 font-mono-tech text-[11px] font-bold">
                   {copied ? (
                     <>
-                      <Check className="h-3.5 w-3.5" aria-hidden="true" />
-                      Copied
+                      <Check className="h-3.5 w-3.5 text-[#1F7A52]" aria-hidden="true" />
+                      <span className="text-[#1F7A52]">Copied</span>
                     </>
                   ) : (
                     <>
-                      <Copy className="h-3.5 w-3.5 text-[var(--text-muted)]" aria-hidden="true" />
-                      <span className="text-[var(--text-muted)]">Copy</span>
+                      <Copy className="h-3.5 w-3.5" aria-hidden="true" />
+                      <span>Copy</span>
                     </>
                   )}
                 </span>
               </button>
 
-              <div className="flex flex-wrap gap-2">
+              <div className="flex flex-wrap gap-2.5">
                 <a
                   href={PROFILE.linkedin}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex h-10 items-center gap-2 rounded-xl border border-[var(--border)] bg-[var(--surface-pill)] px-4 text-xs font-medium text-[var(--text-primary)] transition hover:border-[var(--border-hover)]"
+                  className="brutal-btn inline-flex h-10 items-center gap-2 rounded-xl bg-[var(--bg-elevated)] px-4 text-xs font-bold text-[var(--text-primary)]"
                 >
                   <Linkedin className="h-3.5 w-3.5 text-[var(--accent-2)]" aria-hidden="true" />
                   LinkedIn
@@ -215,7 +215,7 @@ export function ContactSection() {
                   href={PROFILE.github}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex h-10 items-center gap-2 rounded-xl border border-[var(--border)] bg-[var(--surface-pill)] px-4 text-xs font-medium text-[var(--text-primary)] transition hover:border-[var(--border-hover)]"
+                  className="brutal-btn inline-flex h-10 items-center gap-2 rounded-xl bg-[var(--bg-elevated)] px-4 text-xs font-bold text-[var(--text-primary)]"
                 >
                   <Github className="h-3.5 w-3.5" aria-hidden="true" />
                   GitHub
@@ -223,7 +223,7 @@ export function ContactSection() {
                 <a
                   href={PROFILE.resumeUrl}
                   download="Sohit_Kumar_Resume_ATS.pdf"
-                  className="inline-flex h-10 items-center gap-2 rounded-xl border border-[var(--border)] bg-[var(--surface-pill)] px-4 text-xs font-medium text-[var(--text-primary)] transition hover:border-[var(--border-hover)]"
+                  className="brutal-btn inline-flex h-10 items-center gap-2 rounded-xl bg-[var(--bg-elevated)] px-4 text-xs font-bold text-[var(--text-primary)]"
                 >
                   <Download className="h-3.5 w-3.5 text-[var(--accent)]" aria-hidden="true" />
                   Resume PDF
@@ -232,9 +232,8 @@ export function ContactSection() {
             </div>
           </div>
 
-          {/* Right accessible contact form */}
+          {/* Right accessible neo-brutalist form */}
           <form onSubmit={handleSubmit} className="space-y-4 lg:col-span-7">
-            {/* Hidden honeypot input for spam bots */}
             <input
               type="text"
               name="website"
@@ -250,7 +249,7 @@ export function ContactSection() {
               <div className="space-y-1.5">
                 <label
                   htmlFor="contact-name"
-                  className="block text-xs font-medium text-[var(--text-secondary)]"
+                  className="block text-xs font-bold uppercase tracking-wide text-[var(--text-primary)]"
                 >
                   Your Name
                 </label>
@@ -263,13 +262,13 @@ export function ContactSection() {
                   value={name}
                   onChange={(e) => setName(e.target.value)}
                   placeholder="Hiring Manager / Founder"
-                  className="h-11 w-full rounded-xl border border-[var(--border-strong)] bg-[var(--bg)] px-3.5 text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:border-[var(--accent)] focus:outline-none"
+                  className="h-11 w-full rounded-xl border-2 border-[var(--border-ink)] bg-[var(--bg-elevated)] px-3.5 text-sm font-medium text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:border-[var(--accent)] focus:outline-none"
                 />
               </div>
               <div className="space-y-1.5">
                 <label
                   htmlFor="contact-email"
-                  className="block text-xs font-medium text-[var(--text-secondary)]"
+                  className="block text-xs font-bold uppercase tracking-wide text-[var(--text-primary)]"
                 >
                   Email Address
                 </label>
@@ -282,7 +281,7 @@ export function ContactSection() {
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="you@company.com"
-                  className="h-11 w-full rounded-xl border border-[var(--border-strong)] bg-[var(--bg)] px-3.5 text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:border-[var(--accent)] focus:outline-none"
+                  className="h-11 w-full rounded-xl border-2 border-[var(--border-ink)] bg-[var(--bg-elevated)] px-3.5 text-sm font-medium text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:border-[var(--accent)] focus:outline-none"
                 />
               </div>
             </div>
@@ -290,7 +289,7 @@ export function ContactSection() {
             <div className="space-y-1.5">
               <label
                 htmlFor="contact-message"
-                className="block text-xs font-medium text-[var(--text-secondary)]"
+                className="block text-xs font-bold uppercase tracking-wide text-[var(--text-primary)]"
               >
                 Message
               </label>
@@ -302,17 +301,17 @@ export function ContactSection() {
                 value={message}
                 onChange={(e) => setMessage(e.target.value)}
                 placeholder="Tell me about the role, team, or project..."
-                className="w-full resize-y rounded-xl border border-[var(--border-strong)] bg-[var(--bg)] px-3.5 py-3 text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:border-[var(--accent)] focus:outline-none"
+                className="w-full resize-y rounded-xl border-2 border-[var(--border-ink)] bg-[var(--bg-elevated)] px-3.5 py-3 text-sm font-medium text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:border-[var(--accent)] focus:outline-none"
               />
             </div>
 
             {feedback && (
               <p
                 role="status"
-                className={`rounded-xl border px-3.5 py-2 text-xs font-medium ${
+                className={`rounded-xl border-2 border-[var(--border-ink)] px-3.5 py-2 text-xs font-bold ${
                   feedback.type === "error"
-                    ? "border-red-500/35 bg-red-500/10 text-red-400"
-                    : "border-[var(--border)] bg-[var(--emerald-soft)] text-[var(--emerald)]"
+                    ? "bg-red-100 text-red-900"
+                    : "bg-[var(--emerald-soft)] text-[var(--emerald)]"
                 }`}
               >
                 {feedback.text}
@@ -323,12 +322,12 @@ export function ContactSection() {
               <button
                 type="submit"
                 disabled={submitting}
-                className="inline-flex h-11 items-center justify-center gap-2 rounded-xl bg-[var(--accent)] px-6 text-sm font-semibold text-[var(--accent-ink)] transition hover:brightness-105 disabled:opacity-60"
+                className="brutal-btn inline-flex h-12 items-center justify-center gap-2 rounded-xl bg-[var(--accent)] px-6 text-sm font-bold text-[var(--accent-ink)] disabled:opacity-60"
               >
                 <Send className="h-4 w-4" aria-hidden="true" />
                 {submitting ? "Sending..." : "Send Message"}
               </button>
-              <span className="font-mono-tech text-[11px] text-[var(--text-muted)]">
+              <span className="font-mono-tech text-[11px] font-semibold text-[var(--text-secondary)]">
                 API-ready • Email + Instant Push Alerts
               </span>
             </div>
@@ -336,15 +335,11 @@ export function ContactSection() {
         </div>
       </SpotlightCard>
 
-      <footer className="mt-10 flex flex-col items-center justify-between gap-3 border-t border-[var(--border)] pt-6 text-xs text-[var(--text-muted)] sm:flex-row">
-        <p>
-          © 2026–2027{" "}
-          <span className="font-medium text-[var(--text-secondary)]">
-            {PROFILE.name}
-          </span>
-          . All rights reserved.
+      <footer className="mt-10 flex flex-col items-center justify-between gap-3 border-t-2 border-[var(--border-ink)] pt-6 text-xs text-[var(--text-secondary)] sm:flex-row">
+        <p className="font-editorial text-lg text-[var(--text-primary)]">
+          © 2026–2027 <em className="italic">{PROFILE.name}</em> — Edition 2027.
         </p>
-        <p className="font-mono-tech">
+        <p className="font-mono-tech font-semibold">
           Next.js • TypeScript • Tailwind CSS v4 • Motion
         </p>
       </footer>
